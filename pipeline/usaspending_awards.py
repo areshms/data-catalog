@@ -397,7 +397,7 @@ def main():
     print(f"[usaspending_awards] Wrote {md_path}")
     print(f"[usaspending_awards] Wrote {csv_path}")
 
-    # Write to quality ledger
+    # Write to quality ledger (quoted single-column signal_id — csv writer)
     try:
         ledger_path = PROJECT / "quality" / "LEDGER.csv"
         os.makedirs(str(ledger_path.parent), exist_ok=True)
@@ -406,10 +406,12 @@ def main():
         ids_sample = ", ".join(r["award_id"] for r in new_rows[:3])
         if n > 3:
             ids_sample += f" (+{n-3} more)"
-        with open(str(ledger_path), "a") as f:
+        with open(str(ledger_path), "a", newline="") as f:
+            w = csv.writer(f)
             if not ledger_exists:
-                f.write("date,feed,signal_id,action_taken,contacted,disposition\n")
-            f.write(f"{date_label},usaspending,{ids_sample},{n} new contract awards,,\n")
+                w.writerow(["date","feed","signal_id","action_taken","contacted","disposition"])
+            w.writerow([date_label, "usaspending", ids_sample,
+                       f"{n} new contract awards", "", ""])
     except Exception as e:
         print(f"[usaspending_awards] Warning: ledger write failed: {e}", file=sys.stderr)
 

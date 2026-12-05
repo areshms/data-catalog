@@ -9,21 +9,17 @@ date,feed,signal_id,action_taken,contacted,disposition
 2026-12-05,usaspending,140A1127P0107,noted — $94K BIA sewer main repair INSTRULINK,,
 2026-12-05,usaspending,36C24827P0111,noted — $75K VA boilers maintenance CALDAIA,,
 2026-12-05,usaspending,36C25227P0058,noted — $54K VA boiler service PRIMECORE,,
-2026-12-05,unknown,69056727P000001,noted — $54K DOT site prep GEOSERV,,
+2026-12-05,usaspending,69056727P000001,noted — $54K DOT site prep GEOSERV,,
 2026-12-05,usaspending,6973GH27F00141,noted — $52K FAA specialty ECOLOGY MIR GROUP,,
 2026-12-05,permits,ALTR2647398,fetched from Columbus Building Permits pipeline,no,signal - building permit
 2026-12-05,permits,MMLSR2648437,fetched from Columbus Building Permits pipeline,no,signal - building permit
 2026-12-05,permits,BRP26-050916,fetched from Cleveland Building Permits pipeline,no,signal - building permit
-2026-12-05,permits,26400-00740,fetched from Columbus Code Enforcement pipeline,no,signal - code enforcement2026-12-05
+2026-12-05,permits,26400-00740,"fetched from Columbus Code Enforcement pipeline",no,signal - code enforcement
 2026-12-05,edgar,pipeline/edgar_filings.py,EDGAR filings feed pipeline v1,,build
 2026-12-05,edgar,pipeline/tests/test_edgar_feed.py,22 tests passing,,build
 2026-12-05,edgar,datasheet/EDGAR.md,SEC fair-access terms + gaps,,build
 2026-12-05,edgar,packaging/x402-edgar-draft.md,Draft pricing $0.05/day,,build
-2026-12-05,edgar,evidence/raw/2026-12-04/filings.json.gz,5 filings for demo tickers Dec 4,,build
-2026-12-05,edgar,evidence/raw/2026-12-04/fetch_meta.json,Run metadata,,build
-2026-12-05,edgar,feed/2026-12-04.csv,5 rows: TSLA AMZN NVDA V,,build
-2026-12-05,edgar,feed/2026-12-04.md,Markdown digest,,build
-2026-12-05,usaspending,,0 new contract awards,,
-2026-12-05,permits,MMEPR2648485, PMLSR2648487, EMEPC2648385 (+2369 more),2372 new permit/code signals,,
-2026-12-05,usaspending,,0 new contract awards,,
-2026-12-05,usaspending,36C24627C0004, 124PCA27F0013, 6973GH27F00205 (+30 more),33 new contract awards,,
+2026-12-05,edgar,evidence/raw/edgar/2026-12-04/filings.json.gz,5 filings for demo tickers Dec 4,,build
+2026-12-05,edgar,evidence/raw/edgar/2026-12-04/fetch_meta.json,Run metadata,,build
+2026-12-05,edgar,feed/edgar/2026-12-04.csv,5 rows: TSLA AMZN NVDA V,,build
+2026-12-05,edgar,feed/edgar/2026-12-04.md,Markdown digest,,build

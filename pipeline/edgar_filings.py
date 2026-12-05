@@ -102,10 +102,13 @@ def load_cik_ticker_map(cache_path: Optional[str] = None) -> dict:
         return {}
 
     data = json.loads(text)
-    raw_bytes = text.encode("utf-8")
+    # Re-serialize to file, then hash the STORED content (post-serialization)
     with gzip.open(cache, "wt", encoding="utf-8") as f:
-        json.dump(data, f)
-    sha = hashlib.sha256(raw_bytes).hexdigest()
+        json.dump(data, f, indent=2, sort_keys=True)
+    # Read back and hash the actual file bytes
+    with gzip.open(cache, "rt", encoding="utf-8") as f:
+        stored_text = f.read()
+    sha = hashlib.sha256(stored_text.encode("utf-8")).hexdigest()
     with open(cache.replace(".json.gz", ".sha256"), "w") as f:
         f.write(sha)
     print(f"[edgar_filings] Downloaded {len(data)} tickers -> {cache}")
@@ -522,7 +525,19 @@ def main():
     print(f"[edgar_filings] {len(new_rows)} new signal rows this run.")
     print(f"[edgar_filings] Total seen accessions: {len(all_seen)}")
 
-    # Non-destructive guard
+    # Anomaly check FIRST (usaspending reference order: anomaly before non-destructive guard)
+    if not new_rows and raw_sources is not None and len(raw_sources) > 0:
+        print(f"[edgar_filings] ANOMALY: {len(raw_sources)} API hits but 0 new rows after seen-filter.",
+              file=sys.stderr)
+        has_existing = (
+            csv_path.exists() and csv_path.stat().st_size > 100
+        ) or (
+            md_path.exists() and md_path.stat().st_size > 100
+        )
+        if not has_existing:
+            return 3
+
+    # Non-destructive guard (second)
     if not new_rows:
         # Check for honest-zero: raw_sources exists and has 0 results
         if raw_sources is not None and len(raw_sources) == 0:
@@ -549,12 +564,6 @@ def main():
                 json.dump({"seen": sorted(all_seen), "updated": date_label}, f)
             return 0
 
-    # Anomaly check: row count looks wrong (0 rows after API returned >0)
-    if raw_sources is not None and len(raw_sources) > 0 and len(new_rows) == 0:
-        print(f"[edgar_filings] ANOMALY: {len(raw_sources)} API hits but 0 new rows after seen-filter.",
-              file=sys.stderr)
-        return 3
-
     # Persist
     os.makedirs(FEED_DIR, exist_ok=True)
     save_signal_seen(all_seen)
@@ -570,7 +579,7 @@ def main():
     print(f"[edgar_filings] Wrote {md_path}")
     print(f"[edgar_filings] Wrote {csv_path}")
 
-    # Write to quality ledger
+    # Write to quality ledger (quoted single-column signal_id — csv writer)
     try:
         ledger_path = PROJECT / "quality" / "LEDGER.csv"
         os.makedirs(str(ledger_path.parent), exist_ok=True)
@@ -579,10 +588,12 @@ def main():
         ids_sample = ", ".join(r["accession"] for r in new_rows[:3])
         if n > 3:
             ids_sample += f" (+{n-3} more)"
-        with open(str(ledger_path), "a") as f:
+        with open(str(ledger_path), "a", newline="") as f:
+            w = csv.writer(f)
             if not ledger_exists:
-                f.write("date,feed,signal_id,action_taken,contacted,disposition\n")
-            f.write(f"{date_label},edgar,{ids_sample},{n} new stock filings,,\n")
+                w.writerow(["date","feed","signal_id","action_taken","contacted","disposition"])
+            w.writerow([date_label, "edgar", ids_sample,
+                       f"{n} new stock filings", "", ""])
     except Exception as e:
         print(f"[edgar_filings] Warning: ledger write failed: {e}", file=sys.stderr)
 

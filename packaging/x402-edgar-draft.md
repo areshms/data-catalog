@@ -21,7 +21,7 @@
 ## Delivery
 
 - Hosted CSV endpoint or push to customer S3/API
-- Sample: `feed/YYYY-MM-DD.csv` (8 columns, ~2KB per ticker-day)
+- Sample: `feed/edgar/YYYY-MM-DD.csv` (8 columns, ~2KB per ticker-day)
 - The datasheet at `datasheet/EDGAR.md` documents fair-use terms
 
 ## Costs (Operator)
@@ -32,7 +32,7 @@
 - **Rate limit:** 10 req/s SEC — trivial for 10-100 tickers
 
 ## Honest-Zero Rule
-If the SEC returns no new filings for the watchlist on a given day, the pipeline exits code 2 (honest-zero) and returns a header-only CSV. x402 will serve a free 200 with zero data rows rather than charging for an empty payload. Record counts are verifiable from the daily digest.
+If the SEC returns no new filings for the watchlist on a given day, the pipeline exits code 2 (honest-zero) BEFORE writing any deliverable. x402 will serve a free 200 with zero data rows rather than charging for an empty payload. Record counts are verifiable from the daily digest.
 
 ## Legal Note
 

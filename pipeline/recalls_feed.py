@@ -15,6 +15,8 @@ See datasheet/RECALLS.md for full provenance, schema, gaps, and rate-limit info.
 
 import argparse
 import csv
+import gzip
+import hashlib
 import io
 import json
 import os
@@ -247,10 +249,16 @@ def normalize_fda_row(r: dict, source_label: str) -> dict:
     """Normalize an openFDA enforcement dict into the standard row shape."""
     recall_num = (r.get("recall_number") or "").strip()
     cls_raw = (r.get("classification") or "").strip()
+    # When recall_number is empty, derive dedup key from product-level hash
+    if recall_num:
+        dedup_key = f"{source_label}::{recall_num}"
+    else:
+        product = (r.get("product_description") or "").strip()
+        dedup_key = f"{source_label}::__{hashlib.sha256(product.encode('utf-8')).hexdigest()[:16]}"
     return {
         "source": source_label,
         "recall_number": recall_num,
-        "dedup_key": f"{source_label}::{recall_num}",
+        "dedup_key": dedup_key,
         "class_type": cls_raw,
         "product_description": (r.get("product_description") or "").strip(),
         "brand_company": (r.get("recalling_firm") or "").strip(),
@@ -374,10 +382,6 @@ def build_csv(rows: list) -> str:
 
 # ── Persist evidence ─────────────────────────────────────────────────────
 
-import hashlib
-import gzip
-
-
 def persist_raw(label: str, raw_json: str) -> dict:
     """Save raw fetch output to data/raw/ with metadata."""
     os.makedirs(RAW_DIR, exist_ok=True)
@@ -495,7 +499,19 @@ def main():
     print(f"[recalls_feed] {len(new_rows)} new rows this run.")
     print(f"[recalls_feed] Total seen: {len(all_seen)}")
 
-    # Non-destructive guard
+    # Anomaly check FIRST (usaspending reference order: anomaly before non-destructive guard)
+    if not new_rows and total_raw > 0:
+        print(f"[recalls_feed] ANOMALY: {total_raw} raw rows but 0 new after seen-filter.",
+              file=sys.stderr)
+        has_existing_data = (
+            csv_path.exists() and csv_path.stat().st_size > 100
+        ) or (
+            md_path.exists() and md_path.stat().st_size > 100
+        )
+        if not has_existing_data:
+            return 3
+
+    # Non-destructive guard (second)
     if not new_rows:
         has_existing_data = (
             csv_path.exists() and csv_path.stat().st_size > 100
@@ -507,12 +523,6 @@ def main():
                   f"0 new rows. Skipping write.")
             save_signal_seen(all_seen, tz_label)
             return 0
-
-    # Anomaly check: total_raw_rows > 0 but all filtered out by seen-state
-    if total_raw > 0 and len(new_rows) == 0:
-        print(f"[recalls_feed] ANOMALY: {total_raw} raw rows but 0 new after seen-filter.",
-              file=sys.stderr)
-        return 3
 
     # Persist
     os.makedirs(FEED_DIR, exist_ok=True)
@@ -529,7 +539,7 @@ def main():
     print(f"[recalls_feed] Wrote {md_path}")
     print(f"[recalls_feed] Wrote {csv_path}")
 
-    # Write to quality ledger
+    # Write to quality ledger (quoted single-column signal_id — csv writer)
     try:
         ledger_path = PROJECT / "quality" / "LEDGER.csv"
         os.makedirs(str(ledger_path.parent), exist_ok=True)
@@ -538,10 +548,12 @@ def main():
         ids_sample = ", ".join(r["recall_number"] for r in new_rows[:3])
         if n > 3:
             ids_sample += f" (+{n-3} more)"
-        with open(str(ledger_path), "a") as f:
+        with open(str(ledger_path), "a", newline="") as f:
+            w = csv.writer(f)
             if not ledger_exists:
-                f.write("date,feed,signal_id,action_taken,contacted,disposition\n")
-            f.write(f"{date_label},recalls,{ids_sample},{n} new recall rows,,\n")
+                w.writerow(["date","feed","signal_id","action_taken","contacted","disposition"])
+            w.writerow([date_label, "recalls", ids_sample,
+                       f"{n} new recall rows", "", ""])
     except Exception as e:
         print(f"[recalls_feed] Warning: ledger write failed: {e}", file=sys.stderr)
 

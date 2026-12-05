@@ -444,9 +444,28 @@ def main():
             print(f"[permit_signals] Mixed: some sources returned 0 rows, some failed. Exiting 1.", file=sys.stderr)
             return 1
 
-        # Honest zero: all sources returned 0 rows, no failures
-        if not has_failure and has_dataless:
-            print(f"[permit_signals] Honest zero: all sources returned 0 new rows.", file=sys.stderr)
+        # No special handling needed: sources returned rows, all seen, no failures
+        # Falls through to anomaly check below.
+
+    # === ANOMALY CHECK (runs BEFORE non-destructive guard: usaspending reference order) ===
+    if not all_new_rows and source_verdicts:
+        # Re-check source verdicts for exit-3 anomaly path
+        has_failure = any("FAILED" in v for v in source_verdicts.values())
+        has_dataless = any("0 rows" in v for v in source_verdicts.values())
+        if not has_failure and not has_dataless:
+            # Sources returned data but all were already seen — anomaly
+            print("[permit_signals] ANOMALY: sources returned data but 0 new after seen-filter.",
+                  file=sys.stderr)
+            existing = (csv_path.exists() and csv_path.stat().st_size > 100) or \
+                       (md_path.exists() and md_path.stat().st_size > 100)
+            if not existing:
+                # No prior file: can't protect anything, exit 3 to signal anomaly
+                save_signal_seen(signal_seen, tz_label)
+                return 3
+            # Existing file protects against overwrite; non-destructive guard handles it
+        elif not has_failure and has_dataless:
+            # Honest zero: all sources returned 0 rows, no failures
+            print("[permit_signals] Honest zero: all sources returned 0 new rows.", file=sys.stderr)
             existing = (csv_path.exists() and csv_path.stat().st_size > 100) or \
                        (md_path.exists() and md_path.stat().st_size > 100)
             if existing and not args.allow_empty:
@@ -454,6 +473,9 @@ def main():
                 save_signal_seen(signal_seen, tz_label)
             return 2  # honest-zero
 
+    # Non-destructive guard (only reachable if anomaly didn't return):
+    # Protect existing non-empty deliverable from being overwritten
+    if not all_new_rows:
         existing = (csv_path.exists() and csv_path.stat().st_size > 100) or \
                    (md_path.exists() and md_path.stat().st_size > 100)
         if existing and not args.allow_empty:
@@ -491,7 +513,7 @@ def main():
     print(f"[permit_signals] Wrote {csv_path}")
     print(f"[permit_signals] Evidence -> data/raw/fetch_meta.json")
 
-    # Write to quality ledger
+    # Write to quality ledger (quoted single-column signal_id — csv writer)
     try:
         ledger_path = PROJECT / "quality" / "LEDGER.csv"
         os.makedirs(str(ledger_path.parent), exist_ok=True)
@@ -500,10 +522,12 @@ def main():
         ids_sample = ", ".join(r["record_id"] for r in all_new_rows[:3])
         if n > 3:
             ids_sample += f" (+{n-3} more)"
-        with open(str(ledger_path), "a") as f:
+        with open(str(ledger_path), "a", newline="") as f:
+            w = csv.writer(f)
             if not ledger_exists:
-                f.write("date,feed,signal_id,action_taken,contacted,disposition\n")
-            f.write(f"{date_label},permits,{ids_sample},{n} new permit/code signals,,\n")
+                w.writerow(["date","feed","signal_id","action_taken","contacted","disposition"])
+            w.writerow([date_label, "permits", ids_sample,
+                       f"{n} new permit/code signals", "", ""])
     except Exception as e:
         print(f"[permit_signals] Warning: ledger write failed: {e}", file=sys.stderr)
 

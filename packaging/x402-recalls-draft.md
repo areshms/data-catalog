@@ -24,8 +24,8 @@ There are three separate government recall databases every consumer-facing agent
 | Tier | Interval | Price | Access |
 |---|---|---|---|
 | Daily Signal | per-fetch | $0.03 | One day's combined digest (MD + CSV) |
-| Weekly pass | per-fetch | $0.10 | 7 consecutive day digests (by date range) |
-| Monthly pass | per-fetch | $0.25 | 30 consecutive day digests (by date range) |
+|| Weekly pass (ROADMAP) | per-fetch | $0.10 | 7 consecutive day digests — not yet built; 1 day of retained history |
+|| Monthly pass (ROADMAP) | per-fetch | $0.25 | 30 consecutive day digests — not yet built; 1 day of retained history |
 
 x402 pricing structure per the storefront pattern: micropayments per fetch, Base USDC only (EVM eip155:8453).
 

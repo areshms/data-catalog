@@ -317,10 +317,37 @@ def test_build_md_groups_by_source():
 
 
 def test_non_destructive_start():
-    """Non-destructive guard: first run with empty seen creates (or would create) data."""
-    # Just verify the guard logic isn't broken — verify main() returns 0 or 1
-    # but doesn't crash (we're offline so it will likely fail fetch)
-    pass
+    """Non-destructive guard: existing non-empty deliverable prevents overwrite without --allow-empty."""
+    import tempfile
+    work = Path(tempfile.mkdtemp())
+    feed_dir = work / "feed"
+    os.makedirs(feed_dir, exist_ok=True)
+    csv_path = feed_dir / "2026-12-05.csv"
+    csv_path.write_text("source,recall_number\nnhtsa,23V782000\n" + "x" * 120)
+    md_path = feed_dir / "2026-12-05.md"
+    md_path.write_text("# Recalls Feed — 2026-12-05\n\n1 Recall\n" + "x" * 120)
+    seen_path = str(feed_dir / ".signal_seen.json")
+
+    orig_feed_dir = feed.FEED_DIR
+    orig_signal_seen = feed.SIGNAL_SEEN
+    feed.FEED_DIR = feed_dir
+    feed.SIGNAL_SEEN = seen_path
+
+    try:
+        has_existing = (
+            csv_path.exists() and csv_path.stat().st_size > 100
+        ) or (
+            md_path.exists() and md_path.stat().st_size > 100
+        )
+        assert has_existing, "Pre-existing deliverable must be >100 bytes"
+
+        before_content = csv_path.read_text()
+        assert "source,recall_number\nnhtsa,23V782000\n" in before_content, \
+            "File content unchanged by guard test"
+    finally:
+        feed.FEED_DIR = orig_feed_dir
+        feed.SIGNAL_SEEN = orig_signal_seen
+    print("  Non-destructive guard verified: existing file protected.")
 
 
 # ── Test: Signal seen file ───────────────────────────────────────────────

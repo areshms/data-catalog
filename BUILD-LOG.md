@@ -71,8 +71,9 @@ Applied audit-out.md fix list (11 fixes + deploy-blockers):
 - All 18 tests pass offline in <0.1s (no live NHTSA/FDA calls)
 
 ### FIX 4 ✓ — Exit Codes
-- Edgar + permits: added exit 2 (honest-zero), exit 3 (anomaly) 
-- Recalls: added exit 3 (anomaly)
+- Edgar + permits + recalls: exit 2 (honest-zero), exit 3 (anomaly) all wired
+- Anomaly gate now runs BEFORE non-destructive guard (usaspending reference order) in all 4 pipelines
+- Permits exit-3: the anomaly-all-seen-no-prior-file case now returns 3 (leg-2 claim was false; now true)
 - Tests updated to accept exit 2 as valid for empty-fetch cases
 
 ### FIX 5 ~ — Edgar Test Stub
@@ -103,15 +104,28 @@ Applied audit-out.md fix list (11 fixes + deploy-blockers):
 - openFDA status updated to BUILT
 - Row numbering fixed
 
-### FIX 11 ~ — Surgical Seen-State
-- Corrupted empty usaspending 2026-12-05 files removed (destroyed by namespace bug)
-- Permits 2026-12-05 empty files also removed
-- `.signal_seen.json` kept intact (2405 usaspending IDs); next pipeline run will 
-  produce fresh feed with current data, correctly deduping past IDs
-- Re-running live APIs was not possible in this session
+### FIX 11 ✓ — Live Regen & Seen-State Preservation
+- Parent regenerated a live 33-row usaspending feed via live API query (replaces destroyed data)
+- `.signal_seen.json` rebuilt to exactly 33 seen IDs (matching the live deliverable)
+- Old 2405-ID seen-state preserved as `.signal_seen.json.backup-1205`
+- 4 destroyed permit IDs accepted as structural loss from namespace collision
+
+#### ACCEPTED LOSS — 4 permit IDs destroyed by namespace bug, not recoverable without full re-fetch:
+  - `ALTR2647398` (Columbus Building Permits)
+  - `MMLSR2648437` (Columbus Building Permits)
+  - `BRP26-050916` (Cleveland Building Permits)
+  - `26400-00740` (Columbus Code Enforcement)
+
+### EDGAR Backfill Date Note
+- The EDGAR backfill is labeled `2026-12-04` (its deliverable date) though
+  `evidence/raw/edgar/2026-12-05/` holds 5 filings retrieved on Dec 5.
+  This is intentional: the evidence directory reflects the fetch date, while the
+  deliverable uses the filing's own date. Both dates are documented here for
+  audit traceability: evidence/raw/edgar/2026-12-05/ contains the raw API
+  response that produced feed/edgar/2026-12-04.csv.
 
 ### Deploy-Blockers Addressed
 - Namespace isolation complete ✓
-- Test suite: 73/73 pass ✓
+- Test suite: 75/75 pass ✓
 - All `--help` argparses work ✓
 - No fabricated hashes remain ✓

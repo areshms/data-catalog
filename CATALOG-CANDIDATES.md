@@ -15,15 +15,16 @@
 | 3 | **Federal Register — daily regulatory actions** | `GET https://www.federalregister.gov/api/v1/documents.json` | **None** | Unpublished; generous; descriptive User-Agent recommended | Compliance/legal agents, policy trackers, lobbying monitors | ~3 hr — simple REST, JSON, max 1k/page | Type+agency+date slice — $0.005/call |
 | 4 | **OpenFEMA — disaster declarations + assistance** | `GET https://www.fema.gov/api/open/v2/DisasterDeclarationsSummaries`, `https://www.fema.gov/api/open/v2/FemaWebDisasterDeclarations` | **None** — fully tokenless | 200 req/5min per IP, 2 concurrent, $top max 10k | Insurance agents, disaster-response bots, property-risk analysts | ~3 hr — OData-style, $filter/$top/$skip | Recent declarations + NFIP claims — $0.005/call |
 
-| 5 | **USGS Earthquakes — realtime seismic events** | `GET https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=&minmagnitude=` | **None** | None published; 20k events/call max; ≤1 req/s recommended | Re/insurance agents, geological monitoring, news scrapers | ~2 hr — single endpoint, GeoJSON output | Magnitude+region slice — $0.003/call |
-| 6 | **CPSC — consumer product recalls** | `GET https://www.saferproducts.gov/RestWebServices/Recall` (v1.4) — use `RecallDateRange` param, NOT the `/Recall/Recall` path | **None** | None observed; no pagination (returns ALL matching) | Compliance agents, e-commerce bots, consumer-safety monitors | ~2 hr — one endpoint, but no pagination, so slice by date | Date range slice — $0.005/call |
-| 7 | **FRED — macro time-series (CPI, unemployment, GDP)** | `GET https://api.stlouisfed.org/fred/series/observations?series_id=&api_key=&file_type=json` | Free key (email reg) | 120 req/min per key | Macro/finance agents, forecasting bots, portfolio risk models | ~3 hr — standard REST, bulk via v2 release endpoint | Single-series updates / release-bundle snapshots — $0.008/call |
+|| 5 | **USGS Earthquakes — realtime seismic events** | `GET https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=&minmagnitude=` | **None** | None published; 20k events/call max; ≤1 req/s recommended | Re/insurance agents, geological monitoring, news scrapers | ~2 hr — single endpoint, GeoJSON output | Magnitude+region slice — $0.003/call |
+|| 6 | **CPSC — consumer product recalls** | `GET https://www.saferproducts.gov/RestWebServices/Recall` (v1.4) — use `RecallDateRange` param, NOT the `/Recall/Recall` path | **None** | None observed; no pagination (returns ALL matching) | Compliance agents, e-commerce bots, consumer-safety monitors | ~2 hr — one endpoint, but no pagination, so slice by date | Date range slice — $0.005/call |
+|| 7 | **FRED — macro time-series (CPI, unemployment, GDP)** | `GET https://api.stlouisfed.org/fred/series/observations?series_id=&api_key=&file_type=json` | Free key (email reg) | 120 req/min per key | Macro/finance agents, forecasting bots, portfolio risk models | ~3 hr — standard REST, bulk via v2 release endpoint | Single-series updates / release-bundle snapshots — $0.008/call |
+|| 8 | **GDELT 2.0 — global news monitoring** | `GET https://api.gdeltproject.org/api/v2/doc/doc?query=...&mode=artlist` | **None** | ~1 req/5 sec; 429 with retry-after | News-aggregation agents, geopolitical monitoring, sentiment analysis | ~5 hr — DOC API has 250-record cap; GKG complex | Keyword + date window — $0.008/call |
 
----
+|---
 
 ## Detailed Candidate Evaluations
 
-### 1. SEC EDGAR (full-text search + submissions API) — BUILDING
+### 1. SEC EDGAR (full-text search + submissions API) — BUILT
 
 - **Endpoints:** `GET https://efts.sec.gov/LATEST/search-index?q=...` (full-text) and `GET https://data.sec.gov/submissions/CIK##########.json` (company submissions)
 - **Auth:** Tokenless — User-Agent header required (name + contact email); 403 without one
@@ -40,7 +41,7 @@
 
 ---
 
-### 2. USASpending.gov — Federal Contracts & Grants (BUILDING)
+### 2. USASpending.gov — Federal Contracts & Grants (BUILT)
 
 - **Endpoints:** `POST https://api.usaspending.gov/api/v2/search/spending_by_award/` and `GET https://api.usaspending.gov/api/v2/awards/<id>/` (with subawards)
 - **Auth:** **None** — fully tokenless, no key, no registration
@@ -68,7 +69,7 @@
 
 ---
 
-### 4. NHTSA Recalls — Vehicle Safety (BUILDING)
+### 4. NHTSA Recalls — Vehicle Safety (BUILT)
 
 - **Endpoint(s):**
   - Recalls by vehicle: `GET https://api.nhtsa.gov/recalls/recallsByVehicle?make=&model=&year=`
@@ -154,7 +155,7 @@
 
 ---
 
-### 6. CPSC Recalls — Consumer Product Safety
+### 9. CPSC Recalls — Consumer Product Safety
 
 - **Endpoint:** `GET https://www.saferproducts.gov/RestWebServices/Recall?RecallDateRange=2026-01-01%20to%202026-12-31&format=json` — NOTE: the table row incorrectly listed `/Recall/Recall` as the base path; the correct base is `/Recall` without the doubled path.
 - **Auth:** **None** — fully tokenless

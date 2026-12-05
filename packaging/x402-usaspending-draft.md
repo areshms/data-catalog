@@ -25,8 +25,8 @@ Each row gives you the contractor who won, the dollar amount, the agency, a desc
 | Tier | Interval | Price | Access |
 |---|---|---|---|
 | Daily Signal | per-fetch | $0.05 | One day's filtered awards (MD + CSV) |
-| Weekly Rollup | per-fetch | $0.15 | 7-day accumulated awards digest |
-| Custom NAICS Slice | per-fetch | $0.25 | Custom NAICS codes set — tailored to buyer's license |
+|| **Weekly Rollup** (ROADMAP) | per-fetch | $0.15 | 7-day accumulated awards digest — not yet built; pipeline is fixed-NAICS |
+|| **Custom NAICS Slice** (ROADMAP) | per-fetch | $0.25 | Custom NAICS codes set — not yet built; pipeline is fixed-NAICS |
 
 x402 pricing structure per the storefront pattern: micropayments per fetch, Base USDC only (EVM eip155:8453).
 
