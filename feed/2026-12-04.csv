@@ -1,0 +1,6 @@
+ticker,cik,form,filing_date,accession,filer_name,link,why_this_matters
+TSLA,0001318605,8-K,2026-12-04,0001628280-26-077324,"Tesla, Inc.  (TSLA)",https://www.sec.gov/Archives/edgar/data/1318605/000162828026077324/0001628280-26-077324-index.htm,Shareholder vote results
+AMZN,0001018724,8-K,2026-12-04,0001104659-26-134848,AMAZON COM INC  (AMZN),https://www.sec.gov/Archives/edgar/data/1018724/000110465926134848/0001104659-26-134848-index.htm,Other events
+NVDA,0001197647,4,2026-12-04,0001197647-26-000015,COXE TENCH,https://www.sec.gov/Archives/edgar/data/1197647/000119764726000015/0001197647-26-000015-index.htm,Beneficial ownership change
+V,0001646987,4,2026-12-04,0001403161-26-000170,Fabara Paul D,https://www.sec.gov/Archives/edgar/data/1646987/000140316126000170/0001403161-26-000170-index.htm,Beneficial ownership change
+V,0001532601,4,2026-12-04,0001403161-26-000169,Taneja Rajat,https://www.sec.gov/Archives/edgar/data/1532601/000140316126000169/0001403161-26-000169-index.htm,Beneficial ownership change

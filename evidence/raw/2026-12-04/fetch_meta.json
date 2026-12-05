@@ -1,0 +1,24 @@
+{
+  "fetched_at": "2026-12-05T15:25:27Z",
+  "source": "SEC EDGAR FTS (efts.sec.gov)",
+  "row_count": 5,
+  "sha256": "e6983224151ed58359ccc04d80b5273aa88dc56aa7cf2edb68acf72fe757d8e7",
+  "forms": [
+    "8-K",
+    "10-Q",
+    "4",
+    "13F-HR"
+  ],
+  "tickers": [
+    "AAPL",
+    "MSFT",
+    "AMZN",
+    "GOOGL",
+    "META",
+    "TSLA",
+    "NVDA",
+    "JPM",
+    "V",
+    "WMT"
+  ]
+}

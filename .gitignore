@@ -1,0 +1,8 @@
+# Raw data caches (regenerated each run)
+data/raw/latest.json
+feed/.signal_seen.json
+
+# Local dev artifacts
+__pycache__/
+*.pyc
+.DS_Store
