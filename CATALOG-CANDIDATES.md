@@ -19,7 +19,6 @@
 | 7 | **FRED — macro time-series (CPI, unemployment, GDP)** | `GET https://api.stlouisfed.org/fred/series/observations?series_id=&api_key=&file_type=json` | Free key (email reg) | 120 req/min per key | Macro/finance agents, forecasting bots, portfolio risk models | ~3 hr — standard REST, bulk via v2 release endpoint | Single-series updates / release-bundle snapshots — $0.008/call |
 | 8 | **GDELT 2.0 — global news monitoring** | `GET https://api.gdeltproject.org/api/v2/doc/doc?query=...&mode=artlist` | **None** | ~1 req/5 sec; 429 with retry-after | News-aggregation agents, geopolitical monitoring, sentiment analysis | ~5 hr — DOC API has 250-record cap; GKG complex | Keyword + date window — $0.008/call |
 
-|---
 
 ## Detailed Candidate Evaluations
 
