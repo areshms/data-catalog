@@ -195,67 +195,59 @@ class TestMarkdownOutput(unittest.TestCase):
         self.assertIn("1 New Filing", md)
 
 
-class TestNonDestructive(unittest.TestCase):
-    """Non-destructive guard protects existing data."""
+class TestMainLevelGuards(unittest.TestCase):
+    """main()-level guard tests: monkeypatched paths + stubbed fetch.
+    These FAIL if the non-destructive guard or anomaly logic is deleted."""
+
+    SRC = [{"adsh": "0001628280-26-000001", "ciks": ["0001318605"],
+            "display_names": ["Tesla, Inc. (CIK 0001318605)"], "form": "8-K",
+            "file_type": "8-K", "file_date": "2026-12-04"}]
 
     def setUp(self):
-        self.temp = Path(tempfile.mkdtemp())
-        self.orig_feed = ef.FEED_DIR
-        self.orig_seen = ef.SIGNAL_SEEN
-        ef.FEED_DIR = self.temp / "feed"
-        ef.SIGNAL_SEEN = str(self.temp / "feed" / ".signal_seen.json")
-        os.makedirs(ef.FEED_DIR, exist_ok=True)
+        self._saved = {a: getattr(ef, a) for a in ("FEED_DIR", "RAW_DIR", "EVIDENCE_DIR", "SIGNAL_SEEN")}
 
     def tearDown(self):
-        ef.FEED_DIR = self.orig_feed
-        ef.SIGNAL_SEEN = self.orig_seen
+        for a, v in self._saved.items():
+            setattr(ef, a, v)
 
-    def _write_existing(self, content: str):
-        path = self.temp / "feed" / "2026-12-04.csv"
-        with open(path, "w") as f:
-            f.write(content)
+    def _tmp_env(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        base = Path(tmp.name)
+        ef.FEED_DIR = base / "feed"
+        ef.RAW_DIR = base / "raw"
+        ef.EVIDENCE_DIR = base / "evidence"
+        ef.SIGNAL_SEEN = str(ef.FEED_DIR / ".signal_seen.json")
+        ef._cik_to_ticker["0001318605"] = "TSLA"
+        return base
 
-    def test_does_not_overwrite_without_allow_empty(self):
-        """Writing to existing non-empty file with 0 new rows skips write (pre-existing non-empty deliverable)."""
-        # Use temp dirs, write a pre-existing non-empty CSV
-        work = Path(tempfile.mkdtemp())
-        feed_dir = work / "feed"
-        os.makedirs(feed_dir, exist_ok=True)
-        csv_path = feed_dir / "2026-12-04.csv"
-        csv_path.write_text("ticker,form\nAAPL,4\n" + "x" * 120)
-        md_path = feed_dir / "2026-12-04.md"
-        md_path.write_text("# EDGAR Filings Feed — 2026-12-04\n\n1 Filing\n" + "x" * 120)
-        seen_path = str(feed_dir / ".signal_seen.json")
-        with open(seen_path, "w") as f:
-            json.dump({"seen": ["already_seen_001"]}, f)
+    def test_non_destructive_no_overwrite(self):
+        """0 new rows + existing deliverable + no --allow-empty => exit 0 AND file byte-identical."""
+        base = self._tmp_env()
+        ef.FEED_DIR.mkdir(parents=True, exist_ok=True)
+        Path(ef.SIGNAL_SEEN).write_text(json.dumps({"seen": [self.SRC[0]["adsh"]]}))
+        csv_path = Path(ef.FEED_DIR) / f"{ef.TODAY}.csv"
+        csv_path.parent.mkdir(parents=True, exist_ok=True)
+        original = b"ticker,cik,form\nTSLA,0001318605,8-K\n" + b"p" * 120
+        csv_path.write_bytes(original)
+        with patch.object(ef, "fetch_ticker_rows", return_value=list(self.SRC)), \
+             patch.object(ef, "load_cik_ticker_map", return_value={"0001318605": "TSLA"}):
+            rc = ef.main()
+        self.assertEqual(rc, 0, f"guard-skip should exit 0, got {rc}")
+        self.assertEqual(csv_path.read_bytes(), original,
+                         "non-destructive guard FAILED: existing deliverable was rewritten")
 
-        orig_feed = ef.FEED_DIR
-        orig_seen = ef.SIGNAL_SEEN
-        ef.FEED_DIR = feed_dir
-        ef.SIGNAL_SEEN = seen_path
-
-        try:
-            # Simulate main()'s non-destructive guard directly:
-            # deliverable exists, 0 new rows, no --allow-empty
-            with patch.object(ef.FEED_DIR.__class__, 'exists', return_value=True):
-                pass  # We'll test via the guard logic directly
-
-            # Test the guard logic: existing file, 0 new, no --allow-empty
-            has_existing = (
-                csv_path.exists() and csv_path.stat().st_size > 100
-            ) or (
-                md_path.exists() and md_path.stat().st_size > 100
-            )
-            self.assertTrue(has_existing, "Pre-existing empty deliverable must be >100 bytes")
-
-            # Verify file content is unchanged after guard would run
-            before_content = csv_path.read_text()
-            self.assertIn("ticker,form\nAAPL,4\n", before_content,
-                             "File content unchanged by guard test")
-        finally:
-            ef.FEED_DIR = orig_feed
-            ef.SIGNAL_SEEN = orig_seen
-
+    def test_anomaly_exits_3(self):
+        """raw>0 but 0 new rows and NO prior deliverable => exit 3, nothing written."""
+        base = self._tmp_env()
+        ef.FEED_DIR.mkdir(parents=True, exist_ok=True)
+        Path(ef.SIGNAL_SEEN).write_text(json.dumps({"seen": [self.SRC[0]["adsh"]]}))
+        with patch.object(ef, "fetch_ticker_rows", return_value=list(self.SRC)), \
+             patch.object(ef, "load_cik_ticker_map", return_value={"0001318605": "TSLA"}):
+            rc = ef.main()
+        self.assertEqual(rc, 3, f"anomaly day with no prior file should exit 3, got {rc}")
+        self.assertFalse((Path(ef.FEED_DIR) / f"{ef.TODAY}.csv").exists(),
+                         "anomaly day must not write an empty deliverable")
 
 class TestResolveTicker(unittest.TestCase):
     """Ticker resolution edge cases."""

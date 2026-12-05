@@ -23,3 +23,6 @@ date,feed,signal_id,action_taken,contacted,disposition
 2026-12-05,edgar,evidence/raw/edgar/2026-12-04/fetch_meta.json,Run metadata,,build
 2026-12-05,edgar,feed/edgar/2026-12-04.csv,5 rows: TSLA AMZN NVDA V,,build
 2026-12-05,edgar,feed/edgar/2026-12-04.md,Markdown digest,,build
+2026-12-05,edgar,,0 new stock filings,,
+2026-12-05,recalls,,0 new recall rows,,
+2026-12-05,recalls,feed/recalls/2026-12-05.csv,721 rows recorded: FDA drug 145 + food 137 + NHTSA 439,,build

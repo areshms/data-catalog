@@ -13,6 +13,7 @@ import csv
 import io
 import json
 import os
+import tempfile
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -317,41 +318,51 @@ def test_build_md_groups_by_source():
 
 
 def test_non_destructive_start():
-    """Non-destructive guard: existing non-empty deliverable prevents overwrite without --allow-empty."""
-    import tempfile
-    work = Path(tempfile.mkdtemp())
-    feed_dir = work / "feed"
-    os.makedirs(feed_dir, exist_ok=True)
-    csv_path = feed_dir / "2026-12-05.csv"
-    csv_path.write_text("source,recall_number\nnhtsa,23V782000\n" + "x" * 120)
-    md_path = feed_dir / "2026-12-05.md"
-    md_path.write_text("# Recalls Feed — 2026-12-05\n\n1 Recall\n" + "x" * 120)
-    seen_path = str(feed_dir / ".signal_seen.json")
-
-    orig_feed_dir = feed.FEED_DIR
-    orig_signal_seen = feed.SIGNAL_SEEN
-    feed.FEED_DIR = feed_dir
-    feed.SIGNAL_SEEN = seen_path
-
+    """MAIN-LEVEL guard test: 0 new rows + existing deliverable + no --allow-empty
+    => exit 0 AND deliverable byte-identical. FAILS if the guard is deleted."""
+    feed_dir, seen_path = _patched_feed_env()
+    csv_path = feed_dir / f"{feed.TODAY}.csv"
+    csv_path.write_bytes(b"source,recall_number\nnhtsa,23V782000\n" + b"x" * 120)
+    Path(seen_path).write_text(json.dumps({"seen": ["drug::D-0001-2028"]}))
+    before = csv_path.read_bytes()
+    saved = feed.fetch_all_sources
+    feed.fetch_all_sources = lambda: {"drug": [{"recall_number": "D-0001-2028", "classification": "Class II", "product_description": "Test Product Beta", "recall_initiating_firm": "TestCo", "recall_date": "20261001", "report_date": "20261002", "status": "Ongoing", "voluntary_mandated": "Voluntary", "code_info": "N/A", "distribution_pattern": "OH"}], "food": [], "nhtsa": []}
+    saved_attrs = (feed.FEED_DIR, feed.SIGNAL_SEEN, feed.RAW_DIR)
     try:
-        has_existing = (
-            csv_path.exists() and csv_path.stat().st_size > 100
-        ) or (
-            md_path.exists() and md_path.stat().st_size > 100
-        )
-        assert has_existing, "Pre-existing deliverable must be >100 bytes"
-
-        before_content = csv_path.read_text()
-        assert "source,recall_number\nnhtsa,23V782000\n" in before_content, \
-            "File content unchanged by guard test"
+        rc = feed.main()
     finally:
-        feed.FEED_DIR = orig_feed_dir
-        feed.SIGNAL_SEEN = orig_signal_seen
-    print("  Non-destructive guard verified: existing file protected.")
+        feed.fetch_all_sources = saved
+        feed.FEED_DIR, feed.SIGNAL_SEEN, feed.RAW_DIR = saved_attrs
+    assert rc == 0, f"guard-skip should exit 0, got {rc}"
+    assert csv_path.read_bytes() == before, "non-destructive guard FAILED: deliverable was rewritten"
 
 
-# ── Test: Signal seen file ───────────────────────────────────────────────
+def test_anomaly_exits_3():
+    """MAIN-LEVEL anomaly test: raw>0 but 0 new rows and NO prior deliverable => exit 3, nothing written."""
+    feed_dir, seen_path = _patched_feed_env()
+    Path(seen_path).write_text(json.dumps({"seen": ["drug::D-0001-2028"]}))
+    saved = feed.fetch_all_sources
+    feed.fetch_all_sources = lambda: {"drug": [{"recall_number": "D-0001-2028", "classification": "Class II", "product_description": "Test Product Beta", "recall_initiating_firm": "TestCo", "recall_date": "20261001", "report_date": "20261002", "status": "Ongoing", "voluntary_mandated": "Voluntary", "code_info": "N/A", "distribution_pattern": "OH"}], "food": [], "nhtsa": []}
+    saved_attrs = (feed.FEED_DIR, feed.SIGNAL_SEEN, feed.RAW_DIR)
+    try:
+        rc = feed.main()
+    finally:
+        feed.fetch_all_sources = saved
+        feed.FEED_DIR, feed.SIGNAL_SEEN, feed.RAW_DIR = saved_attrs
+    assert rc == 3, f"anomaly day with no prior file should exit 3, got {rc}"
+    assert not (feed_dir / f"{feed.TODAY}.csv").exists(), "anomaly day must not write an empty deliverable"
 
+
+def _patched_feed_env():
+    """Point recalls module paths at a tmpdir; caller restores attrs."""
+    work = tempfile.mkdtemp()
+    feed_dir = Path(work) / "feed"
+    feed_dir.mkdir(parents=True, exist_ok=True)
+    feed.FEED_DIR = feed_dir
+    feed.SIGNAL_SEEN = str(feed_dir / ".signal_seen.json")
+    feed.RAW_DIR = Path(work) / "raw"
+    Path(feed.RAW_DIR).mkdir(parents=True, exist_ok=True)
+    return feed_dir, feed.SIGNAL_SEEN
 
 def test_signal_seen_exists():
     """The per-feed signal_seen.json should exist."""

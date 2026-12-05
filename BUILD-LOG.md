@@ -126,6 +126,6 @@ Applied audit-out.md fix list (11 fixes + deploy-blockers):
 
 ### Deploy-Blockers Addressed
 - Namespace isolation complete ✓
-- Test suite: 75/75 pass ✓
+- Test suite: 76/76 pass ✓ (mutant-verified: deleting the non-destructive guard FAILS its main()-level test in edgar + recalls)
 - All `--help` argparses work ✓
 - No fabricated hashes remain ✓
