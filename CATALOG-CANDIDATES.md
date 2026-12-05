@@ -10,14 +10,14 @@
 
 | # | Feed | Endpoint(s) | Auth | Rate Limit | Agent Buyers | Build Ease | Slice / Price |
 |---|------|-------------|------|------------|-------------|------------|---------------|
-| 1 | **openFDA — drug/food/device enforcement** | `GET https://api.fda.gov/drug/enforcement.json`, `/food/enforcement.json`, `/device/enforcement.json` | Keyless (240/min, 1k/day) or free key (240/min, 120k/day) | 240 req/min, 1k/day keyless / 120k/day with key | Compliance agents, supply-chain monitors, legal researchers | ~4 hr — one endpoint, simple query params, max 1k/skip 25k | Food recalls today / Device enforcement this week — $0.01/call |
+| 1 | **openFDA — drug/food/device enforcement (BUILT)** | `GET https://api.fda.gov/drug/enforcement.json`, `/food/enforcement.json`, `/device/enforcement.json` | Keyless (240/min, 1k/day) or free key (240/min, 120k/day) | 240 req/min, 1k/day keyless / 120k/day with key | Compliance agents, supply-chain monitors, legal researchers | ~4 hr — one endpoint, simple query params, max 1k/skip 25k | Food recalls today / Device enforcement this week — $0.01/call |
 | 2 | **NHTSA — vehicle safety recalls + complaints** | `GET https://api.nhtsa.gov/recalls/recallsByVehicle?make=&model=&year=`, `https://api.nhtsa.gov/complaints/complaintsByVehicle` | **None** — fully tokenless | None documented (courtesy only) | Auto-industry agents, fleet managers, lemon-law bots, VIN-decoder agents | ~3 hr — flat endpoints, no pagination complexity | By make/model/year slice — $0.005/call |
 | 3 | **Federal Register — daily regulatory actions** | `GET https://www.federalregister.gov/api/v1/documents.json` | **None** | Unpublished; generous; descriptive User-Agent recommended | Compliance/legal agents, policy trackers, lobbying monitors | ~3 hr — simple REST, JSON, max 1k/page | Type+agency+date slice — $0.005/call |
 | 4 | **OpenFEMA — disaster declarations + assistance** | `GET https://www.fema.gov/api/open/v2/DisasterDeclarationsSummaries`, `https://www.fema.gov/api/open/v2/FemaWebDisasterDeclarations` | **None** — fully tokenless | 200 req/5min per IP, 2 concurrent, $top max 10k | Insurance agents, disaster-response bots, property-risk analysts | ~3 hr — OData-style, $filter/$top/$skip | Recent declarations + NFIP claims — $0.005/call |
-| 5 | **NHTSA (already in your build pipeline)** | same as #2 above | None | None published | Same buyer profiles | Already partly built | — |
-| 6 | **USGS Earthquakes — realtime seismic events** | `GET https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=&minmagnitude=` | **None** | None published; 20k events/call max; ≤1 req/s recommended | Re/insurance agents, geological monitoring, news scrapers | ~2 hr — single endpoint, GeoJSON output | Magnitude+region slice — $0.003/call |
-| 7 | **CPSC — consumer product recalls** | `GET https://www.saferproducts.gov/RestWebServices/Recall/Recall` (v1.4) | **None** | None observed; no pagination (returns ALL matching) | Compliance agents, e-commerce bots, consumer-safety monitors | ~2 hr — one endpoint, but no pagination, so slice by date | Date range slice — $0.005/call |
-| 8 | **FRED — macro time-series (CPI, unemployment, GDP)** | `GET https://api.stlouisfed.org/fred/series/observations?series_id=&api_key=&file_type=json` | Free key (email reg) | 120 req/min per key | Macro/finance agents, forecasting bots, portfolio risk models | ~3 hr — standard REST, bulk via v2 release endpoint | Single-series updates / release-bundle snapshots — $0.008/call |
+
+| 5 | **USGS Earthquakes — realtime seismic events** | `GET https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=&minmagnitude=` | **None** | None published; 20k events/call max; ≤1 req/s recommended | Re/insurance agents, geological monitoring, news scrapers | ~2 hr — single endpoint, GeoJSON output | Magnitude+region slice — $0.003/call |
+| 6 | **CPSC — consumer product recalls** | `GET https://www.saferproducts.gov/RestWebServices/Recall` (v1.4) — use `RecallDateRange` param, NOT the `/Recall/Recall` path | **None** | None observed; no pagination (returns ALL matching) | Compliance agents, e-commerce bots, consumer-safety monitors | ~2 hr — one endpoint, but no pagination, so slice by date | Date range slice — $0.005/call |
+| 7 | **FRED — macro time-series (CPI, unemployment, GDP)** | `GET https://api.stlouisfed.org/fred/series/observations?series_id=&api_key=&file_type=json` | Free key (email reg) | 120 req/min per key | Macro/finance agents, forecasting bots, portfolio risk models | ~3 hr — standard REST, bulk via v2 release endpoint | Single-series updates / release-bundle snapshots — $0.008/call |
 
 ---
 
@@ -154,9 +154,9 @@
 
 ---
 
-### 9. CPSC Recalls — Consumer Product Safety
+### 6. CPSC Recalls — Consumer Product Safety
 
-- **Endpoint:** `GET https://www.saferproducts.gov/RestWebServices/Recall?RecallDateRange=2026-01-01%20to%202026-12-31&format=json`
+- **Endpoint:** `GET https://www.saferproducts.gov/RestWebServices/Recall?RecallDateRange=2026-01-01%20to%202026-12-31&format=json` — NOTE: the table row incorrectly listed `/Recall/Recall` as the base path; the correct base is `/Recall` without the doubled path.
 - **Auth:** **None** — fully tokenless
 - **Rate limit:** None observed in testing (12 rapid sequential calls all returned 200)
 - **Daily delta:** YES — new recalls posted as announced
@@ -353,8 +353,8 @@
 
 After permits, EDGAR, USASpending, and NHTSA recalls are operational, build these three:
 
-### 1. **openFDA — Drug/Food/Device Enforcement Recalls**
-- **Why:** Highest agent demand among remaining candidates. Compliance/supply-chain agents are a fast-growing vertical. The data is daily-delta, cheap, and the free key bumps quota to 120k/day.
+### 1. **openFDA — Drug/Food/Device Enforcement Recalls** (BUILT — see recalls-feed)
+- **Note:** Already built into the recalls-feed pipeline as the FDA drug + food sources. Fresh status. Compliance/supply-chain agents are a fast-growing vertical. The data is daily-delta, cheap, and the free key bumps quota to 120k/day.
 - **What to sell:** Recalls-by-category feeds; daily "what's new" digest; search by product, manufacturer, or date range.
 - **Priority signal:** Several existing Hermes workflows (e.g., product-vetting, storefront rails) already have FDA awareness. This is a natural complement.
 

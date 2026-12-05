@@ -8,7 +8,7 @@ records for Ohio metro areas (Columbus + Cleveland pilot).
 
 | Plan | Price | Details |
 |------|-------|---------|
-| Day pass | **$0.05** | Raw CSV of today's new signals (usually ~150–300 rows) |
+| Day pass | **$0.05** | Raw CSV of today's new signals (typical daily volume observed: 4 rows; might be higher on fresh-city rollouts) |
 | Weekly custom slice | **$0.15** | Custom query: any city, ZIP, permit type, time range, or keyword |
 
 ## What You Get
@@ -42,7 +42,10 @@ agents.
 
 ## Delivery
 
-- Feed files: `feed/YYYY-MM-DD.csv` + `feed/YYYY-MM-DD.md`
-- Raw fetch evidence: `data/raw/fetch_meta.json` with SHA-256 integrity
+- Feed files: `feed/permits/YYYY-MM-DD.csv` + `feed/permits/YYYY-MM-DD.md`
+- Raw fetch evidence: `data/raw/permits/fetch_meta.json` with CSV-content SHA-256
+
+## Honest-Zero Rule
+If no new permit or code-enforcement signals are found on a given day, the pipeline exits code 2 (honest-zero) and returns a header-only CSV. x402 will serve a free 200 with zero data rows rather than charging for an empty payload. Record counts are verifiable from the daily digest.
 
 Data sourced from City of Columbus (CC0) and City of Cleveland (ODbL) open data portals.

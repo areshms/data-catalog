@@ -24,8 +24,8 @@ There are three separate government recall databases every consumer-facing agent
 | Tier | Interval | Price | Access |
 |---|---|---|---|
 | Daily Signal | per-fetch | $0.03 | One day's combined digest (MD + CSV) |
-| Weekly Rollup | per-fetch | $0.10 | 7-day accumulated digest |
-| Monthly Subscription | per-fetch | $0.25 | Prior 30 days, full archive |
+| Weekly pass | per-fetch | $0.10 | 7 consecutive day digests (by date range) |
+| Monthly pass | per-fetch | $0.25 | 30 consecutive day digests (by date range) |
 
 x402 pricing structure per the storefront pattern: micropayments per fetch, Base USDC only (EVM eip155:8453).
 
@@ -48,6 +48,6 @@ x402 pricing structure per the storefront pattern: micropayments per fetch, Base
 ## Cost Estimate
 - **openFDA:** Free tier, ~4-6 API calls/run (2 sources × 2-3 pages each) = negligible
 - **NHTSA:** ~248 calls/run (31 makes × 2 models × 4 years), each < 500ms = ~2 minutes runtime
-- **Storage:** ~100KB per daily digest (gzipped raw evidence ~50KB)
+- **Storage:** ~412KB per daily digest (MD) + ~316KB (CSV) = ~728KB combined; gzipped raw evidence ~50KB
 - **Total cost per day:** ~$0.00 (no API keys needed)
 - **Price per fetch:** $0.03/day = pure margin after x402 gas fees

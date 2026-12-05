@@ -9,8 +9,8 @@
 | Tier | Price | Scope | Refresh |
 |------|-------|-------|---------|
 | **Starter** | $0.05/day | 10 tickers, daily delta | 1x daily |
-| **Pro** | $0.15/week | 50 tickers, daily delta | 2x daily |
-| **Enterprise** | $0.50/month | 500+ tickers, all forms, intraday | Continuous |
+| **Pro** (ROADMAP) | $0.15/week | 50 tickers, daily delta | 2x daily |
+| **Enterprise** (ROADMAP) | $0.50/month | 500+ tickers, all forms, intraday | Continuous |
 
 ## Target Audience
 
@@ -30,6 +30,9 @@
 - **Compute:** ~0.5s/ticker/day on a cron node
 - **Storage:** ~2KB/ticker-day CSV + ~1KB MD + evidence
 - **Rate limit:** 10 req/s SEC — trivial for 10-100 tickers
+
+## Honest-Zero Rule
+If the SEC returns no new filings for the watchlist on a given day, the pipeline exits code 2 (honest-zero) and returns a header-only CSV. x402 will serve a free 200 with zero data rows rather than charging for an empty payload. Record counts are verifiable from the daily digest.
 
 ## Legal Note
 

@@ -25,8 +25,8 @@ from pathlib import Path
 
 # ── config ────────────────────────────────────────────────────────────────
 PROJECT = Path(__file__).resolve().parent.parent
-FEED_DIR = PROJECT / "feed"
-RAW_DIR = PROJECT / "data" / "raw"
+FEED_DIR = PROJECT / "feed" / "usaspending"
+RAW_DIR = PROJECT / "data" / "raw" / "usaspending"
 
 # Construction/trades NAICS — 238xxx subset that matches our lanes
 FOCUS_NAICS = {
@@ -396,6 +396,22 @@ def main():
 
     print(f"[usaspending_awards] Wrote {md_path}")
     print(f"[usaspending_awards] Wrote {csv_path}")
+
+    # Write to quality ledger
+    try:
+        ledger_path = PROJECT / "quality" / "LEDGER.csv"
+        os.makedirs(str(ledger_path.parent), exist_ok=True)
+        ledger_exists = ledger_path.exists()
+        n = len(new_rows)
+        ids_sample = ", ".join(r["award_id"] for r in new_rows[:3])
+        if n > 3:
+            ids_sample += f" (+{n-3} more)"
+        with open(str(ledger_path), "a") as f:
+            if not ledger_exists:
+                f.write("date,feed,signal_id,action_taken,contacted,disposition\n")
+            f.write(f"{date_label},usaspending,{ids_sample},{n} new contract awards,,\n")
+    except Exception as e:
+        print(f"[usaspending_awards] Warning: ledger write failed: {e}", file=sys.stderr)
 
     if new_rows:
         print(NL + "--- NEW AWARD ROWS ---")

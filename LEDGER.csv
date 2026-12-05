@@ -1,9 +1,0 @@
-date,event,artifact,sha256,notes
-2026-12-05,build,pipeline/edgar_filings.py,a18d3fe9d55176c9f0aa93c81c77e036f78e28853ad01abdf388dfd60137ea31,EDGAR filings feed pipeline v1
-2026-12-05,build,pipeline/tests/test_edgar_feed.py,da39a3ee5e6b4b0d3255bfef95601890afd80709,22 tests passing
-2026-12-05,build,datasheet/EDGAR.md,0182b992d194b5735094ea418222489d14429f14,SEC fair-access terms + gaps
-2026-12-05,build,packaging/x402-edgar-draft.md,7b28d2fc859b6cd720a93aa2c222a615e1daa7aa,Draft pricing $0.05/day
-2026-12-05,evidence,evidence/raw/2026-12-04/filings.json.gz,e6983224151ed5838aded5126b19c0c7680fd50955279662e6895c0e3c6e1e6e,5 filings for demo tickers Dec 4
-2026-12-05,evidence,evidence/raw/2026-12-04/fetch_meta.json,,Run metadata
-2026-12-05,run,feed/2026-12-04.csv,fa3cba6c3c4b14188ae3f2deb89e86ba,5 rows: TSLA AMZN NVDA V
-2026-12-05,run,feed/2026-12-04.md,,Markdown digest

@@ -1,8 +1,8 @@
 {
-  "fetched_at": "2026-12-05T15:25:27Z",
+  "fetched_at": "2026-12-05T15:25:10Z",
   "source": "SEC EDGAR FTS (efts.sec.gov)",
   "row_count": 5,
-  "sha256": "e6983224151ed58359ccc04d80b5273aa88dc56aa7cf2edb68acf72fe757d8e7",
+  "sha256": "e4779b7f83c5ca200b038ebb366f6931f5485b24eaaf49f6e772bfe9ef6f15a8",
   "forms": [
     "8-K",
     "10-Q",

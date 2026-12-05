@@ -30,8 +30,8 @@ from pathlib import Path
 
 # ── config ────────────────────────────────────────────────────────────────
 PROJECT = Path(__file__).resolve().parent.parent
-FEED_DIR = PROJECT / "feed"
-RAW_DIR = PROJECT / "data" / "raw"
+FEED_DIR = PROJECT / "feed" / "permits"
+RAW_DIR = PROJECT / "data" / "raw" / "permits"
 
 _EST_OFFSET = timedelta(hours=-5)  # EST (no DST in Dec)
 TODAY = (datetime.now(timezone.utc) + _EST_OFFSET).strftime("%Y-%m-%d")
@@ -430,6 +430,9 @@ def main():
 
     print(f"[permit_signals] {len(all_new_rows)} new signal rows across all sources.")
 
+    # Anomaly check: sources returned data but all were already in seen state.
+    # Since this can happen legitimately (no new records today), we only flag
+    # anomaly (exit 3) when there's partial or zero data from sources that normally have data.
     if not all_new_rows:
         has_failure = any("FAILED" in v for v in source_verdicts.values())
         has_dataless = any("0 rows" in v for v in source_verdicts.values())
@@ -440,6 +443,16 @@ def main():
         if has_failure and has_dataless:
             print(f"[permit_signals] Mixed: some sources returned 0 rows, some failed. Exiting 1.", file=sys.stderr)
             return 1
+
+        # Honest zero: all sources returned 0 rows, no failures
+        if not has_failure and has_dataless:
+            print(f"[permit_signals] Honest zero: all sources returned 0 new rows.", file=sys.stderr)
+            existing = (csv_path.exists() and csv_path.stat().st_size > 100) or \
+                       (md_path.exists() and md_path.stat().st_size > 100)
+            if existing and not args.allow_empty:
+                print(f"[permit_signals] Non-destructive: existing data for {date_label}, 0 new. Skip.")
+                save_signal_seen(signal_seen, tz_label)
+            return 2  # honest-zero
 
         existing = (csv_path.exists() and csv_path.stat().st_size > 100) or \
                    (md_path.exists() and md_path.stat().st_size > 100)
@@ -462,22 +475,37 @@ def main():
 
     # Persist raw fetch evidence
     os.makedirs(RAW_DIR, exist_ok=True)
+    # Compute sha256 of the actual deliverable (CSV content), not meta-counts
+    csv_sha = hashlib.sha256(csv_content.encode()).hexdigest()
     with open(RAW_DIR / "fetch_meta.json", "w") as f:
         json.dump({
             "fetched_at": NOW_ISO,
             "date_label": date_label,
             "row_count": len(all_new_rows),
             "sources": list(SOURCES.keys()),
-            "sha256": hashlib.sha256(
-                json.dumps({"rows": len(all_new_rows), "sources": source_verdicts},
-                           sort_keys=True).encode()
-            ).hexdigest(),
+            "csv_sha256": csv_sha,
             "source_verdicts": source_verdicts,
         }, f, indent=2)
 
     print(f"[permit_signals] Wrote {md_path}")
     print(f"[permit_signals] Wrote {csv_path}")
     print(f"[permit_signals] Evidence -> data/raw/fetch_meta.json")
+
+    # Write to quality ledger
+    try:
+        ledger_path = PROJECT / "quality" / "LEDGER.csv"
+        os.makedirs(str(ledger_path.parent), exist_ok=True)
+        ledger_exists = ledger_path.exists()
+        n = len(all_new_rows)
+        ids_sample = ", ".join(r["record_id"] for r in all_new_rows[:3])
+        if n > 3:
+            ids_sample += f" (+{n-3} more)"
+        with open(str(ledger_path), "a") as f:
+            if not ledger_exists:
+                f.write("date,feed,signal_id,action_taken,contacted,disposition\n")
+            f.write(f"{date_label},permits,{ids_sample},{n} new permit/code signals,,\n")
+    except Exception as e:
+        print(f"[permit_signals] Warning: ledger write failed: {e}", file=sys.stderr)
 
     if all_new_rows:
         print(NL + "--- NEW SIGNAL ROWS ---")

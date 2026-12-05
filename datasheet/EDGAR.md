@@ -52,6 +52,32 @@
 - **No direct insider name ↔ ticker** mapping in Form 4 responses; the CIK may be the insider, not the issuer.
 - **`company_tickers.json`** is cached locally for 24h; stale cache can miss new listings.
 
+## Refresh Schedule
+
+- **Frequency:** On-demand (ready for cron). Run daily after market close for prior day's filings.
+- **Pipeline duration:** ~2 minutes for 10 tickers (rate-limited to 0.12s between SEC requests).
+- **Expected coverage:** Filings indexed by SEC FTS within hours of submission; daily delta available after ~6 PM ET.
+- **Est date convention:** Feed files named with EST date (America/New_York). During late-night UTC runs the date may lag UTC by one day.
+- **Historical depth:** No full archive — seen-state dedup tracks only what's been delivered since first run.
+
+## CANNOT Tell You
+
+- Whether a filing contains materially new information vs. a boilerplate update.
+- Insider trading intent — Form 4 filings show transactions but not the reason.
+- The full text or exhibits of a filing (only metadata and links).
+- Whether the market reacted to a filing (price/volume data not included).
+- Whether a filing was amended or superseded by a later filing of the same type.
+- Filings for tickers not on the configured watchlist.
+- OTC/pink-sheet filings that lack a CIK-to-ticker mapping in the SEC's company_tickers.json.
+
+## Data Quality
+
+- **Source of truth:** SEC EDGAR Full-Text Search — same index powering SEC.gov search.
+- **Completeness:** All 8-K, 10-Q, Form 4, and 13F-HR filings for watched CIKs should appear within hours of SEC acceptance. Amendments (/A) are included.
+- **Accuracy:** Fields come directly from SEC's structured metadata. CIK→ticker resolution uses the SEC's own company_tickers.json.
+- **Timeliness:** EFTS indexes filings within minutes of SEC acceptance. Daily runs capture that day's filings.
+- **Known gaps documented above:** No insider·issuer separation in Form 4, OTC tickers may be missing, 10k-result cap on broad queries.
+
 ## Output Schema
 
 ### CSV Fields

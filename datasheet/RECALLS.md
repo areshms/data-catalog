@@ -43,7 +43,7 @@
 
 ## Refresh Schedule
 - **Frequency:** Manual-only (no cron scheduled). Run on demand.
-- **Pipeline duration:** ~60 seconds (FDA paging + NHTSA make/model iteration)
+- **Pipeline duration:** ~2 minutes (FDA paging + NHTSA make/model iteration; ~248 NHTSA calls at 0.35s each)
 - **Expected coverage best after:** openFDA weekly report typically published Wed/Thu; NHTSA data is real-time
 - **Lookback:** openFDA uses 45-day window on `report_date` field (FDA's weekly processing date, lags 2-5 weeks). NHTSA covers all recalls for sampled years/makes — not date-filtered.
 - **Historical depth:** Pipeline retains seen-state dedup; no full historical archive

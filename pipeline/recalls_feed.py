@@ -28,8 +28,8 @@ from pathlib import Path
 
 # ── config ────────────────────────────────────────────────────────────────
 PROJECT = Path(__file__).resolve().parent.parent
-FEED_DIR = PROJECT / "feed"
-RAW_DIR = PROJECT / "data" / "raw"
+FEED_DIR = PROJECT / "feed" / "recalls"
+RAW_DIR = PROJECT / "data" / "raw" / "recalls"
 
 # Lookback window for FDA recall report_date
 # report_date is the FDA weekly enforcement-report date, which lags 2-5 weeks
@@ -508,6 +508,12 @@ def main():
             save_signal_seen(all_seen, tz_label)
             return 0
 
+    # Anomaly check: total_raw_rows > 0 but all filtered out by seen-state
+    if total_raw > 0 and len(new_rows) == 0:
+        print(f"[recalls_feed] ANOMALY: {total_raw} raw rows but 0 new after seen-filter.",
+              file=sys.stderr)
+        return 3
+
     # Persist
     os.makedirs(FEED_DIR, exist_ok=True)
     save_signal_seen(all_seen, tz_label)
@@ -522,6 +528,22 @@ def main():
 
     print(f"[recalls_feed] Wrote {md_path}")
     print(f"[recalls_feed] Wrote {csv_path}")
+
+    # Write to quality ledger
+    try:
+        ledger_path = PROJECT / "quality" / "LEDGER.csv"
+        os.makedirs(str(ledger_path.parent), exist_ok=True)
+        ledger_exists = ledger_path.exists()
+        n = len(new_rows)
+        ids_sample = ", ".join(r["recall_number"] for r in new_rows[:3])
+        if n > 3:
+            ids_sample += f" (+{n-3} more)"
+        with open(str(ledger_path), "a") as f:
+            if not ledger_exists:
+                f.write("date,feed,signal_id,action_taken,contacted,disposition\n")
+            f.write(f"{date_label},recalls,{ids_sample},{n} new recall rows,,\n")
+    except Exception as e:
+        print(f"[recalls_feed] Warning: ledger write failed: {e}", file=sys.stderr)
 
     if new_rows:
         print(NL + "--- NEW RECALLS ---")

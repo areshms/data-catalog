@@ -31,9 +31,9 @@ from typing import Optional, List, Dict, Set
 
 # ── config ────────────────────────────────────────────────────────────────
 PROJECT = Path(__file__).resolve().parent.parent
-FEED_DIR = PROJECT / "feed"
-RAW_DIR = PROJECT / "data" / "raw"
-EVIDENCE_DIR = PROJECT / "evidence"
+FEED_DIR = PROJECT / "feed" / "edgar"
+RAW_DIR = PROJECT / "data" / "raw" / "edgar"
+EVIDENCE_DIR = PROJECT / "evidence" / "raw" / "edgar"
 
 # SEC rate-limit: 10 req/s  →  min 100ms between requests
 SEC_REQUEST_GAP = 0.12  # 120ms cushion
@@ -426,7 +426,7 @@ def build_csv(rows: list[dict]) -> str:
 
 def persist_raw_evidence(raw_sources: list[dict], date_label: str) -> str:
     """Save raw fetch evidence to evidence/raw/YYYY-MM-DD/. Returns SHA-256."""
-    date_dir = EVIDENCE_DIR / "raw" / date_label
+    date_dir = EVIDENCE_DIR / date_label
     os.makedirs(date_dir, exist_ok=True)
 
     raw_path = date_dir / "filings.json.gz"
@@ -524,6 +524,19 @@ def main():
 
     # Non-destructive guard
     if not new_rows:
+        # Check for honest-zero: raw_sources exists and has 0 results
+        if raw_sources is not None and len(raw_sources) == 0:
+            print(f"[edgar_filings] Honest zero: API returned 0 filings for {date_label}.")
+            has_existing = (
+                csv_path.exists() and csv_path.stat().st_size > 100
+            ) or (
+                md_path.exists() and md_path.stat().st_size > 100
+            )
+            if has_existing and not args.allow_empty:
+                print(f"[edgar_filings] Non-destructive: {date_label} deliverable already has data, "
+                      f"0 new rows. Skipping write.")
+            return 2  # honest-zero
+
         has_existing = (
             csv_path.exists() and csv_path.stat().st_size > 100
         ) or (
@@ -535,6 +548,12 @@ def main():
             with open(SIGNAL_SEEN, "w") as f:
                 json.dump({"seen": sorted(all_seen), "updated": date_label}, f)
             return 0
+
+    # Anomaly check: row count looks wrong (0 rows after API returned >0)
+    if raw_sources is not None and len(raw_sources) > 0 and len(new_rows) == 0:
+        print(f"[edgar_filings] ANOMALY: {len(raw_sources)} API hits but 0 new rows after seen-filter.",
+              file=sys.stderr)
+        return 3
 
     # Persist
     os.makedirs(FEED_DIR, exist_ok=True)
@@ -550,6 +569,22 @@ def main():
 
     print(f"[edgar_filings] Wrote {md_path}")
     print(f"[edgar_filings] Wrote {csv_path}")
+
+    # Write to quality ledger
+    try:
+        ledger_path = PROJECT / "quality" / "LEDGER.csv"
+        os.makedirs(str(ledger_path.parent), exist_ok=True)
+        ledger_exists = ledger_path.exists()
+        n = len(new_rows)
+        ids_sample = ", ".join(r["accession"] for r in new_rows[:3])
+        if n > 3:
+            ids_sample += f" (+{n-3} more)"
+        with open(str(ledger_path), "a") as f:
+            if not ledger_exists:
+                f.write("date,feed,signal_id,action_taken,contacted,disposition\n")
+            f.write(f"{date_label},edgar,{ids_sample},{n} new stock filings,,\n")
+    except Exception as e:
+        print(f"[edgar_filings] Warning: ledger write failed: {e}", file=sys.stderr)
 
     if new_rows:
         print(NL + "--- NEW FILING ROWS ---")
