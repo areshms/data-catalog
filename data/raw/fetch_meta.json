@@ -1,1 +1,16 @@
-{"fetched_at": "2026-12-05T15:25:43Z", "row_count": 33, "source_url": "https://api.usaspending.gov/api/v2/search/spending_by_award/", "has_next": false, "sha256": "199784bdb508bb037c1e7f9f110d74927bc6267a1328d7166bd0b8a2297f4b35"}
+{
+  "fetched_at": "2026-12-05T15:26:26Z",
+  "date_label": "2026-12-05",
+  "row_count": 4830,
+  "sources": [
+    "columbus_permits",
+    "columbus_enforcement",
+    "cleveland_permits"
+  ],
+  "sha256": "5eebec24bc97dea4d092d8c87cee95eee8a619b3a4539d933085d7dec786f75f",
+  "source_verdicts": {
+    "columbus_permits": "2000 rows fetched",
+    "columbus_enforcement": "2000 rows fetched",
+    "cleveland_permits": "874 rows fetched"
+  }
+}

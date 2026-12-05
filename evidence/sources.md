@@ -69,3 +69,34 @@ D - BPA Call
 - Method: Python `urllib`, tokenless GET with `?f=json`
 - Result: Columbus permits ~2000 rows, Columbus enforcement ~2000 rows, Cleveland ~874 rows
 - Full evidence: `data/raw/fetch_meta.json`
+
+---
+
+# Evidence: Recalls Feed — Source Provenance
+
+## FDA Drug Enforcement
+- **Endpoint:** `https://api.fda.gov/drug/enforcement.json`
+- **Query:** `search=report_date:[YYYYMMDD TO YYYYMMDD]`, 45-day lookback
+- **Verified:** 2026-12-05 via Python urllib → HTTP 200
+- **Total available (45d):** ~110 records
+- **Rate limit:** 240 req/min (unauth)
+- **Auth:** None (tokenless)
+
+## FDA Food Enforcement
+- **Endpoint:** `https://api.fda.gov/food/enforcement.json`
+- **Query:** Same date-range pattern
+- **Verified:** 2026-12-05 → HTTP 200
+- **Total available (45d):** ~56 records
+
+## NHTSA Vehicle Recalls
+- **Discovery:** `https://api.nhtsa.gov/products/vehicle/makes` and `/vehicle/models`
+- **Data:** `https://api.nhtsa.gov/recalls/recallsByVehicle?make=X&model=Y&modelYear=Z`
+- **Verified:** 2026-12-05 → HTTP 200, JSON with results (e.g. Honda Accord 2020 → 5 recalls)
+- **Scope:** 31 top makes × 2 models × 4 years (2022-2025), ~248 API calls
+- **Raw evidence persisted to:** `data/raw/latest_nhtsa.json.gz`
+
+## Verification
+- Pipeline ran 2026-12-05 EST producing records from all 3 sources
+- Combined row count: verified during pipeline execution
+- Dedup by `(source, recall_number)` enforced
+- See also: `datasheet/RECALLS.md`

@@ -14,4 +14,4 @@ date,award_id,action_taken,contacted,disposition
 2026-12-05,ALTR2647398,fetched from Columbus Building Permits pipeline,no,signal - building permit
 2026-12-05,MMLSR2648437,fetched from Columbus Building Permits pipeline,no,signal - building permit
 2026-12-05,BRP26-050916,fetched from Cleveland Building Permits pipeline,no,signal - building permit
-2026-12-05,26400-00740,fetched from Columbus Code Enforcement pipeline,no,signal - code enforcement
+2026-12-05,26400-00740,fetched from Columbus Code Enforcement pipeline,no,signal - code enforcement2026-12-05,recalls-feed,built — FDA drug+food + NHTSA pipeline created,,
