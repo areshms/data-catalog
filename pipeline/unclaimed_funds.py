@@ -1,6 +1,7 @@
 """pipeline/unclaimed_funds.py - ingest county/city unclaimed-funds Socrata datasets,
 normalize to the unified claim-lead schema, emit feed CSV + KV payload (one JSON array)."""
 import json, os, hashlib, subprocess, sys, datetime
+from unclaimed_scoring import enrich_kv_row
 
 DOMAINS = [
  ('marin_ca', 'data.marincounty.gov', 'er4x-svwp', ('CA', 'Marin County', 'County of Marin'), 'vendor_name', 'amount', 'check_date', 'check', 'County of Marin'),
@@ -70,8 +71,8 @@ def run():
             records.append(rec)
         parts.append((key, len(rows)))
     # KV payload (compact, ONE array)
-    comp = [[r['name'], r['amount'], r['state'], r['city'], r['date'], r['category'], r['source'],
-             r['holder'], r.get('address')] for r in records]
+    comp = [enrich_kv_row([r['name'], r['amount'], r['state'], r['city'], r['date'], r['category'], r['source'],
+             r['holder'], r.get('address')]) for r in records]
     P = os.path.expanduser('~/projects/data-catalog')
     os.makedirs(P + '/data/unclaimed', exist_ok=True)
     os.makedirs(P + '/feed/unclaimed', exist_ok=True)

@@ -261,6 +261,9 @@ const OPENAPI_DOC = {
           { name: 'state', in: 'query', required: false, schema: { type: 'string' }, description: 'State filter: CA, TX, RI, MN, NS-CA' },
           { name: 'category', in: 'query', required: false, schema: { type: 'string' }, description: 'check | property | estate' },
           { name: 'min_amount', in: 'query', required: false, schema: { type: 'number' }, description: 'Minimum amount filter' },
+          { name: 'tier', in: 'query', required: false, schema: { type: 'string' }, description: 'standard | high | premium amount tier' },
+          { name: 'min_score', in: 'query', required: false, schema: { type: 'integer' }, description: 'Minimum lead_score 0-100' },
+          { name: 'business', in: 'query', required: false, schema: { type: 'string' }, description: '1 = business-entity names only' },
           { name: 'limit', in: 'query', required: false, schema: { type: 'integer' }, description: 'Max rows returned (max 1000)' },
         ],
         responses: {
