@@ -3,10 +3,10 @@
   "limit": 100,
   "results": [
     {
-      "internal_id": 368394420,
-      "Award ID": "36C24627C0004",
-      "Recipient Name": "JETT'S SPECIALTY CONTRACTING, LLC",
-      "Award Amount": 11599935.0,
+      "internal_id": 190310714,
+      "Award ID": "36C25227C0008",
+      "Recipient Name": "PROGRESSIVE CONSTRUCTION SERVICES LLC",
+      "Award Amount": 3098400.0,
       "Awarding Agency": "Department of Veterans Affairs",
       "Awarding Sub Agency": "Department of Veterans Affairs",
       "NAICS": {
@@ -21,42 +21,192 @@
       "Period of Performance Current End Date": null,
       "Place of Performance City": null,
       "Place of Performance State": null,
-      "Description": "CONSTRUCTION TO INSTALL AIR HANDLING UNITS",
+      "Description": "REPLACE OF BOILERS MKE VAMC, EO14398",
       "Contract Award Type": "DEFINITIVE CONTRACT",
-      "generated_internal_id": "CONT_AWD_36C24627C0004_3600_-NONE-_-NONE-",
+      "generated_internal_id": "CONT_AWD_36C25227C0008_3600_-NONE-_-NONE-",
       "awarding_agency_id": 561,
       "agency_slug": "department-of-veterans-affairs"
     },
     {
-      "internal_id": 368393655,
-      "Award ID": "124PCA27F0013",
-      "Recipient Name": "ETTM JV LLC",
-      "Award Amount": 366281.9,
-      "Awarding Agency": "Department of Agriculture",
-      "Awarding Sub Agency": "Office of the Chief Financial Officer",
+      "internal_id": 190417832,
+      "Award ID": "75N99027F00001",
+      "Recipient Name": "ENVISION NOW, LLC",
+      "Award Amount": 1035043.43,
+      "Awarding Agency": "Department of Health and Human Services",
+      "Awarding Sub Agency": "National Institutes of Health",
       "NAICS": {
         "code": "238220",
         "description": "PLUMBING, HEATING, AND AIR-CONDITIONING CONTRACTORS"
       },
       "PSC": {
-        "code": "Z1AA",
-        "description": "MAINTENANCE OF OFFICE BUILDINGS"
+        "code": "J041",
+        "description": "MAINT/REPAIR/REBUILD OF EQUIPMENT- REFRIGERATION, AIR CONDITIONING, AND AIR CIRCULATING EQUIPMENT"
       },
       "Period of Performance Start Date": null,
       "Period of Performance Current End Date": null,
       "Place of Performance City": null,
       "Place of Performance State": null,
-      "Description": "EMERGENCY REPAIRS ON BLDG 014 BOILERS #1, #3, #4 AND BLDG 445 BOILER",
+      "Description": "5 YEAR SERVICE CONTRACT (BASE + 4 OPTION YEARS) FOR CONSTANT TEMPERATURE ROOMS, AIR CONDITIONING & REFRIGERATION PREVENTATIVE & CORRECTIVE MAINTENANCE",
       "Contract Award Type": "DELIVERY ORDER",
-      "generated_internal_id": "CONT_AWD_124PCA27F0013_1205_12305B24D0001_12H2",
-      "awarding_agency_id": 95,
-      "agency_slug": "department-of-agriculture"
+      "generated_internal_id": "CONT_AWD_75N99027F00001_7529_75N99027D00001_7529",
+      "awarding_agency_id": 806,
+      "agency_slug": "department-of-health-and-human-services"
     },
     {
-      "internal_id": 368500574,
-      "Award ID": "6973GH27F00205",
+      "internal_id": 190036598,
+      "Award ID": "140PP027C0013",
+      "Recipient Name": "K&G CONTRACTING SOLUTIONS, INC.",
+      "Award Amount": 599910.39,
+      "Awarding Agency": "Department of the Interior",
+      "Awarding Sub Agency": "Departmental Offices",
+      "NAICS": {
+        "code": "238220",
+        "description": "PLUMBING, HEATING, AND AIR-CONDITIONING CONTRACTORS"
+      },
+      "PSC": {
+        "code": "Z2JA",
+        "description": "REPAIR OR ALTERATION OF MUSEUMS AND EXHIBITION BUILDINGS"
+      },
+      "Period of Performance Start Date": null,
+      "Period of Performance Current End Date": null,
+      "Place of Performance City": null,
+      "Place of Performance State": null,
+      "Description": "EO 14398 NATIONAL PARK SERVICE - FREDERICKSBURG AND SPOTSYLVANIA NATIONAL MILITARY PARK (FRSP) - GEOTHERMAL HVAC SYSTEM FOR JACKSON SHRINE DEATH SITE PMIS 304741",
+      "Contract Award Type": "DEFINITIVE CONTRACT",
+      "generated_internal_id": "CONT_AWD_140PP027C0013_1406_-NONE-_-NONE-",
+      "awarding_agency_id": 209,
+      "agency_slug": "department-of-the-interior"
+    },
+    {
+      "internal_id": 190413719,
+      "Award ID": "140FF027P0129",
+      "Recipient Name": "REAGENT WORLD, INC.",
+      "Award Amount": 229980.0,
+      "Awarding Agency": "Department of the Interior",
+      "Awarding Sub Agency": "Departmental Offices",
+      "NAICS": {
+        "code": "238220",
+        "description": "PLUMBING, HEATING, AND AIR-CONDITIONING CONTRACTORS"
+      },
+      "PSC": {
+        "code": "Z2JZ",
+        "description": "REPAIR OR ALTERATION OF MISCELLANEOUS BUILDINGS"
+      },
+      "Period of Performance Start Date": null,
+      "Period of Performance Current End Date": null,
+      "Place of Performance City": null,
+      "Place of Performance State": null,
+      "Description": "CA-SAN LUIS NWR-FIRE SYSTEM REHAB",
+      "Contract Award Type": "PURCHASE ORDER",
+      "generated_internal_id": "CONT_AWD_140FF027P0129_1406_-NONE-_-NONE-",
+      "awarding_agency_id": 209,
+      "agency_slug": "department-of-the-interior"
+    },
+    {
+      "internal_id": 190372514,
+      "Award ID": "140PP027P0054",
+      "Recipient Name": "ADVANCED MECHANICAL CONTRACTORS, INC.",
+      "Award Amount": 149000.0,
+      "Awarding Agency": "Department of the Interior",
+      "Awarding Sub Agency": "Departmental Offices",
+      "NAICS": {
+        "code": "238220",
+        "description": "PLUMBING, HEATING, AND AIR-CONDITIONING CONTRACTORS"
+      },
+      "PSC": {
+        "code": "E1NB",
+        "description": "PURCHASE OF HEATING AND COOLING PLANTS"
+      },
+      "Period of Performance Start Date": null,
+      "Period of Performance Current End Date": null,
+      "Place of Performance City": null,
+      "Place of Performance State": null,
+      "Description": "EO 14395, MISP 12748 VC HVAC REPLACEMENT PHASE II",
+      "Contract Award Type": "PURCHASE ORDER",
+      "generated_internal_id": "CONT_AWD_140PP027P0054_1406_-NONE-_-NONE-",
+      "awarding_agency_id": 209,
+      "agency_slug": "department-of-the-interior"
+    },
+    {
+      "internal_id": 190118845,
+      "Award ID": "140EE127P0002",
+      "Recipient Name": "AMERISTAR CONTRACTING GROUP, INC.",
+      "Award Amount": 115000.0,
+      "Awarding Agency": "Department of the Interior",
+      "Awarding Sub Agency": "Departmental Offices",
+      "NAICS": {
+        "code": "238990",
+        "description": "ALL OTHER SPECIALTY TRADE CONTRACTORS"
+      },
+      "PSC": {
+        "code": "N071",
+        "description": "INSTALLATION OF EQUIPMENT- FURNITURE"
+      },
+      "Period of Performance Start Date": null,
+      "Period of Performance Current End Date": null,
+      "Place of Performance City": null,
+      "Place of Performance State": null,
+      "Description": "OHMSETT LECTURE ROOM UPGRADE - COMPETITIVE 8(A) ACQUISITION. SBA VERIFIED AWARDEE AS AN ACTIVE 8(A) PARTICIPANT ELIGIBLE FOR AWARD. FPDS DATA DOES NOT REFLECT 8(A) STATUS. FPDS RECORD WILL BE CORRECTED WHEN DATA ISSUE IS RESOLVED.",
+      "Contract Award Type": "PURCHASE ORDER",
+      "generated_internal_id": "CONT_AWD_140EE127P0002_1406_-NONE-_-NONE-",
+      "awarding_agency_id": 209,
+      "agency_slug": "department-of-the-interior"
+    },
+    {
+      "internal_id": 190119724,
+      "Award ID": "36C26227P0252",
+      "Recipient Name": "PACIFIC COAST CONTRACTING GROUP",
+      "Award Amount": 106025.0,
+      "Awarding Agency": "Department of Veterans Affairs",
+      "Awarding Sub Agency": "Department of Veterans Affairs",
+      "NAICS": {
+        "code": "238220",
+        "description": "PLUMBING, HEATING, AND AIR-CONDITIONING CONTRACTORS"
+      },
+      "PSC": {
+        "code": "J041",
+        "description": "MAINT/REPAIR/REBUILD OF EQUIPMENT- REFRIGERATION, AIR CONDITIONING, AND AIR CIRCULATING EQUIPMENT"
+      },
+      "Period of Performance Start Date": null,
+      "Period of Performance Current End Date": null,
+      "Place of Performance City": null,
+      "Place of Performance State": null,
+      "Description": "DUCT CLEANING",
+      "Contract Award Type": "PURCHASE ORDER",
+      "generated_internal_id": "CONT_AWD_36C26227P0252_3600_-NONE-_-NONE-",
+      "awarding_agency_id": 561,
+      "agency_slug": "department-of-veterans-affairs"
+    },
+    {
+      "internal_id": 190036522,
+      "Award ID": "140FF027P0118",
+      "Recipient Name": "HARRIS MOUNTAIN WEST, LLC",
+      "Award Amount": 94994.16,
+      "Awarding Agency": "Department of the Interior",
+      "Awarding Sub Agency": "Departmental Offices",
+      "NAICS": {
+        "code": "238220",
+        "description": "PLUMBING, HEATING, AND AIR-CONDITIONING CONTRACTORS"
+      },
+      "PSC": {
+        "code": "Z2AZ",
+        "description": "REPAIR OR ALTERATION OF OTHER ADMINISTRATIVE FACILITIES AND SERVICE BUILDINGS"
+      },
+      "Period of Performance Start Date": null,
+      "Period of Performance Current End Date": null,
+      "Place of Performance City": null,
+      "Place of Performance State": null,
+      "Description": "CO-ROCKY MTN ARSNL NWR-REPLACE HEAT PUMPS",
+      "Contract Award Type": "PURCHASE ORDER",
+      "generated_internal_id": "CONT_AWD_140FF027P0118_1406_-NONE-_-NONE-",
+      "awarding_agency_id": 209,
+      "agency_slug": "department-of-the-interior"
+    },
+    {
+      "internal_id": 190124482,
+      "Award ID": "6973GH27F00258",
       "Recipient Name": "DUPONT BUILDING, INC.",
-      "Award Amount": 282842.23,
+      "Award Amount": 91242.75,
       "Awarding Agency": "Department of Transportation",
       "Awarding Sub Agency": "Federal Aviation Administration",
       "NAICS": {
@@ -73,142 +223,17 @@
       "Place of Performance State": null,
       "Description": "DUPONT CONTRACT 6973GH-25-D-00004",
       "Contract Award Type": "DELIVERY ORDER",
-      "generated_internal_id": "CONT_AWD_6973GH27F00205_6920_6973GH25D00004_6920",
+      "generated_internal_id": "CONT_AWD_6973GH27F00258_6920_6973GH25D00004_6920",
       "awarding_agency_id": 731,
       "agency_slug": "department-of-transportation"
     },
     {
-      "internal_id": 368394612,
-      "Award ID": "36C26127P0090",
-      "Recipient Name": "MESA ENERGY SYSTEMS, INC",
-      "Award Amount": 244065.0,
-      "Awarding Agency": "Department of Veterans Affairs",
-      "Awarding Sub Agency": "Department of Veterans Affairs",
-      "NAICS": {
-        "code": "238220",
-        "description": "PLUMBING, HEATING, AND AIR-CONDITIONING CONTRACTORS"
-      },
-      "PSC": {
-        "code": "J044",
-        "description": "MAINT/REPAIR/REBUILD OF EQUIPMENT- FURNACE, STEAM PLANT, AND DRYING EQUIPMENT; NUCLEAR REACTORS"
-      },
-      "Period of Performance Start Date": null,
-      "Period of Performance Current End Date": null,
-      "Place of Performance City": null,
-      "Place of Performance State": null,
-      "Description": "BOILER PLANT SERVICES EO 14398",
-      "Contract Award Type": "PURCHASE ORDER",
-      "generated_internal_id": "CONT_AWD_36C26127P0090_3600_-NONE-_-NONE-",
-      "awarding_agency_id": 561,
-      "agency_slug": "department-of-veterans-affairs"
-    },
-    {
-      "internal_id": 368399552,
-      "Award ID": "6973GH27P00443",
-      "Recipient Name": "KLP INC",
-      "Award Amount": 132347.88,
-      "Awarding Agency": "Department of Transportation",
-      "Awarding Sub Agency": "Federal Aviation Administration",
-      "NAICS": {
-        "code": "238990",
-        "description": "ALL OTHER SPECIALTY TRADE CONTRACTORS"
-      },
-      "PSC": {
-        "code": "5999",
-        "description": "MISCELLANEOUS ELECTRICAL AND ELECTRONIC COMPONENTS"
-      },
-      "Period of Performance Start Date": null,
-      "Period of Performance Current End Date": null,
-      "Place of Performance City": null,
-      "Place of Performance State": null,
-      "Description": "SPD PROGRAM REQUIRED MATERIALS PURCHASE FOR MOBILE, AL",
-      "Contract Award Type": "PURCHASE ORDER",
-      "generated_internal_id": "CONT_AWD_6973GH27P00443_6920_-NONE-_-NONE-",
-      "awarding_agency_id": 731,
-      "agency_slug": "department-of-transportation"
-    },
-    {
-      "internal_id": 368500731,
-      "Award ID": "70ZL2627CMIAM0010",
-      "Recipient Name": "EPIC CONSULTANTS, INC.",
-      "Award Amount": 129189.0,
-      "Awarding Agency": "Department of Homeland Security",
-      "Awarding Sub Agency": "U.S. Coast Guard",
-      "NAICS": {
-        "code": "238220",
-        "description": "PLUMBING, HEATING, AND AIR-CONDITIONING CONTRACTORS"
-      },
-      "PSC": {
-        "code": "Z2ND",
-        "description": "REPAIR OR ALTERATION OF SEWAGE AND WASTE FACILITIES"
-      },
-      "Period of Performance Start Date": null,
-      "Period of Performance Current End Date": null,
-      "Place of Performance City": null,
-      "Place of Performance State": null,
-      "Description": "CONTRACTOR TO REPLACE APPROX. 230 LINEAR FEET OF CAST IRON PIPE FROM SEWAGE LIFT STATION # 2 TO MANHOLE # 7 LOCATED AT BASE MIAMI BEACH.",
-      "Contract Award Type": "DEFINITIVE CONTRACT",
-      "generated_internal_id": "CONT_AWD_70ZL2627CMIAM0010_7008_-NONE-_-NONE-",
-      "awarding_agency_id": 766,
-      "agency_slug": "department-of-homeland-security"
-    },
-    {
-      "internal_id": 367983650,
-      "Award ID": "19P05027P0138",
-      "Recipient Name": "MISCELLANEOUS FOREIGN AWARDEES",
-      "Award Amount": 110914.53,
-      "Awarding Agency": "Department of State",
-      "Awarding Sub Agency": "Department of State",
-      "NAICS": {
-        "code": "238290",
-        "description": "OTHER BUILDING EQUIPMENT CONTRACTORS"
-      },
-      "PSC": {
-        "code": "C1NE",
-        "description": "ARCHITECT AND ENGINEERING- CONSTRUCTION: WATER SUPPLY FACILITIES"
-      },
-      "Period of Performance Start Date": null,
-      "Period of Performance Current End Date": null,
-      "Place of Performance City": null,
-      "Place of Performance State": null,
-      "Description": "CHANCERY_POTABLE WATER WELL COLLAPSE REPAIR",
-      "Contract Award Type": "PURCHASE ORDER",
-      "generated_internal_id": "CONT_AWD_19P05027P0138_1900_-NONE-_-NONE-",
-      "awarding_agency_id": 315,
-      "agency_slug": "department-of-state"
-    },
-    {
-      "internal_id": 367983210,
-      "Award ID": "140A1127P0107",
-      "Recipient Name": "INSTRULINK CORP.",
-      "Award Amount": 93700.0,
-      "Awarding Agency": "Department of the Interior",
-      "Awarding Sub Agency": "Bureau of Indian Affairs and Bureau of Indian Education",
-      "NAICS": {
-        "code": "238220",
-        "description": "PLUMBING, HEATING, AND AIR-CONDITIONING CONTRACTORS"
-      },
-      "PSC": {
-        "code": "H945",
-        "description": "OTHER QC/TEST/INSPECT- PLUMBING, HEATING, AND WASTE DISPOSAL EQUIPMENT"
-      },
-      "Period of Performance Start Date": null,
-      "Period of Performance Current End Date": null,
-      "Place of Performance City": null,
-      "Place of Performance State": null,
-      "Description": "EMERGENCY SEWER MAIN REPAIR FOR THE HOPI AGENCY",
-      "Contract Award Type": "PURCHASE ORDER",
-      "generated_internal_id": "CONT_AWD_140A1127P0107_1450_-NONE-_-NONE-",
-      "awarding_agency_id": 209,
-      "agency_slug": "department-of-the-interior"
-    },
-    {
-      "internal_id": 367983846,
-      "Award ID": "36C24827P0111",
-      "Recipient Name": "CALDAIA CONTROLS LLC",
-      "Award Amount": 75000.0,
-      "Awarding Agency": "Department of Veterans Affairs",
-      "Awarding Sub Agency": "Department of Veterans Affairs",
+      "internal_id": 190413557,
+      "Award ID": "12441927C0001",
+      "Recipient Name": "JEROME FILBRANDT PLUMBING & HEATING, INC.",
+      "Award Amount": 78912.0,
+      "Awarding Agency": "Department of Agriculture",
+      "Awarding Sub Agency": "Forest Service",
       "NAICS": {
         "code": "238220",
         "description": "PLUMBING, HEATING, AND AIR-CONDITIONING CONTRACTORS"
@@ -221,217 +246,67 @@
       "Period of Performance Current End Date": null,
       "Place of Performance City": null,
       "Place of Performance State": null,
-      "Description": "BOILERS MAINTENANCE AND REPAIRS",
-      "Contract Award Type": "PURCHASE ORDER",
-      "generated_internal_id": "CONT_AWD_36C24827P0111_3600_-NONE-_-NONE-",
-      "awarding_agency_id": 561,
-      "agency_slug": "department-of-veterans-affairs"
-    },
-    {
-      "internal_id": 368394510,
-      "Award ID": "36C25227P0058",
-      "Recipient Name": "PRIMECORE SERVICE SOLUTIONS LLC",
-      "Award Amount": 53880.36,
-      "Awarding Agency": "Department of Veterans Affairs",
-      "Awarding Sub Agency": "Department of Veterans Affairs",
-      "NAICS": {
-        "code": "238220",
-        "description": "PLUMBING, HEATING, AND AIR-CONDITIONING CONTRACTORS"
-      },
-      "PSC": {
-        "code": "J041",
-        "description": "MAINT/REPAIR/REBUILD OF EQUIPMENT- REFRIGERATION, AIR CONDITIONING, AND AIR CIRCULATING EQUIPMENT"
-      },
-      "Period of Performance Start Date": null,
-      "Period of Performance Current End Date": null,
-      "Place of Performance City": null,
-      "Place of Performance State": null,
-      "Description": "HVAC CHILLER MAINTENANCE",
-      "Contract Award Type": "PURCHASE ORDER",
-      "generated_internal_id": "CONT_AWD_36C25227P0058_3600_-NONE-_-NONE-",
-      "awarding_agency_id": 561,
-      "agency_slug": "department-of-veterans-affairs"
-    },
-    {
-      "internal_id": 368500494,
-      "Award ID": "69056727P000001",
-      "Recipient Name": "GEOSERV, INC.",
-      "Award Amount": 53665.0,
-      "Awarding Agency": "Department of Transportation",
-      "Awarding Sub Agency": "Federal Highway Administration",
-      "NAICS": {
-        "code": "238910",
-        "description": "SITE PREPARATION CONTRACTORS"
-      },
-      "PSC": {
-        "code": "F015",
-        "description": "NATURAL RESOURCES/CONSERVATION- WELL DRILLING/EXPLORATORY"
-      },
-      "Period of Performance Start Date": null,
-      "Period of Performance Current End Date": null,
-      "Place of Performance City": null,
-      "Place of Performance State": null,
-      "Description": "GEOTECHNICAL DRILLING FOR PROJECT OR FLAP DOUGLAS 251(2), WINCHESTER BRIDGE REPLACEMENT",
-      "Contract Award Type": "PURCHASE ORDER",
-      "generated_internal_id": "CONT_AWD_69056727P000001_6925_-NONE-_-NONE-",
-      "awarding_agency_id": 731,
-      "agency_slug": "department-of-transportation"
-    },
-    {
-      "internal_id": 368399535,
-      "Award ID": "6973GH27F00141",
-      "Recipient Name": "ECOLOGY MIR GROUP LLC",
-      "Award Amount": 52000.0,
-      "Awarding Agency": "Department of Transportation",
-      "Awarding Sub Agency": "Federal Aviation Administration",
-      "NAICS": {
-        "code": "238990",
-        "description": "ALL OTHER SPECIALTY TRADE CONTRACTORS"
-      },
-      "PSC": {
-        "code": "Z2BA",
-        "description": "REPAIR OR ALTERATION OF AIR TRAFFIC CONTROL TOWERS"
-      },
-      "Period of Performance Start Date": null,
-      "Period of Performance Current End Date": null,
-      "Place of Performance City": null,
-      "Place of Performance State": null,
-      "Description": "CRANE SERVICES ACROSS THE UNITED STATES",
-      "Contract Award Type": "DELIVERY ORDER",
-      "generated_internal_id": "CONT_AWD_6973GH27F00141_6920_6973GH27D00007_6920",
-      "awarding_agency_id": 731,
-      "agency_slug": "department-of-transportation"
-    },
-    {
-      "internal_id": 368496226,
-      "Award ID": "140PP027P0032",
-      "Recipient Name": "RC MECHANICAL INC",
-      "Award Amount": 37200.0,
-      "Awarding Agency": "Department of the Interior",
-      "Awarding Sub Agency": "Departmental Offices",
-      "NAICS": {
-        "code": "238220",
-        "description": "PLUMBING, HEATING, AND AIR-CONDITIONING CONTRACTORS"
-      },
-      "PSC": {
-        "code": "4320",
-        "description": "POWER AND HAND PUMPS"
-      },
-      "Period of Performance Start Date": null,
-      "Period of Performance Current End Date": null,
-      "Place of Performance City": null,
-      "Place of Performance State": null,
-      "Description": "EMERGENCY SUMP PUMP REPLACEMENT",
-      "Contract Award Type": "PURCHASE ORDER",
-      "generated_internal_id": "CONT_AWD_140PP027P0032_1406_-NONE-_-NONE-",
-      "awarding_agency_id": 209,
-      "agency_slug": "department-of-the-interior"
-    },
-    {
-      "internal_id": 367983663,
-      "Award ID": "19SA7027P0135",
-      "Recipient Name": "MISCELLANEOUS FOREIGN AWARDEES",
-      "Award Amount": 27600.0,
-      "Awarding Agency": "Department of State",
-      "Awarding Sub Agency": "Department of State",
-      "NAICS": {
-        "code": "238330",
-        "description": "FLOORING CONTRACTORS"
-      },
-      "PSC": {
-        "code": "7220",
-        "description": "FLOOR COVERINGS"
-      },
-      "Period of Performance Start Date": null,
-      "Period of Performance Current End Date": null,
-      "Place of Performance City": null,
-      "Place of Performance State": null,
-      "Description": "FAC MR: AREA CARPET FOR THE ELEANOR HOUSE 5 BEDROOMS",
-      "Contract Award Type": "PURCHASE ORDER",
-      "generated_internal_id": "CONT_AWD_19SA7027P0135_1900_-NONE-_-NONE-",
-      "awarding_agency_id": 315,
-      "agency_slug": "department-of-state"
-    },
-    {
-      "internal_id": 368496045,
-      "Award ID": "124PCA27P0003",
-      "Recipient Name": "PRESTIGE GOVERNMENTAL SERVICES INC",
-      "Award Amount": 24375.0,
-      "Awarding Agency": "Department of Agriculture",
-      "Awarding Sub Agency": "Office of the Chief Financial Officer",
-      "NAICS": {
-        "code": "238330",
-        "description": "FLOORING CONTRACTORS"
-      },
-      "PSC": {
-        "code": "Z2AA",
-        "description": "REPAIR OR ALTERATION OF OFFICE BUILDINGS"
-      },
-      "Period of Performance Start Date": null,
-      "Period of Performance Current End Date": null,
-      "Place of Performance City": null,
-      "Place of Performance State": null,
-      "Description": "ERRC MSB LABORATORY FLOOR COATING REPAIRS - TOAL/GOLDBERG",
-      "Contract Award Type": "PURCHASE ORDER",
-      "generated_internal_id": "CONT_AWD_124PCA27P0003_1205_-NONE-_-NONE-",
+      "Description": "TRENCHLESS REPLACEMENT OF GRAVITY AND PRESSURE SEWER LINES SERVING THE ADMINISTRATION/WELLNESS BUILDING",
+      "Contract Award Type": "DEFINITIVE CONTRACT",
+      "generated_internal_id": "CONT_AWD_12441927C0001_12C2_-NONE-_-NONE-",
       "awarding_agency_id": 95,
       "agency_slug": "department-of-agriculture"
     },
     {
-      "internal_id": 368496634,
-      "Award ID": "19CU0427P0071",
-      "Recipient Name": "MISCELLANEOUS FOREIGN AWARDEES",
-      "Award Amount": 21250.0,
-      "Awarding Agency": "Department of State",
-      "Awarding Sub Agency": "Department of State",
-      "NAICS": {
-        "code": "238290",
-        "description": "OTHER BUILDING EQUIPMENT CONTRACTORS"
-      },
-      "PSC": {
-        "code": "6117",
-        "description": "SOLAR ELECTRIC POWER SYSTEMS"
-      },
-      "Period of Performance Start Date": null,
-      "Period of Performance Current End Date": null,
-      "Place of Performance City": null,
-      "Place of Performance State": null,
-      "Description": "PR16387485  BATTERY POWER STATIONS FOR THE EMBASSY",
-      "Contract Award Type": "PURCHASE ORDER",
-      "generated_internal_id": "CONT_AWD_19CU0427P0071_1900_-NONE-_-NONE-",
-      "awarding_agency_id": 315,
-      "agency_slug": "department-of-state"
-    },
-    {
-      "internal_id": 368496240,
-      "Award ID": "140RR027P0023",
-      "Recipient Name": "CRANE RENTAL SERVICE INC",
-      "Award Amount": 20856.8,
-      "Awarding Agency": "Department of the Interior",
-      "Awarding Sub Agency": "Departmental Offices",
+      "internal_id": 190413593,
+      "Award ID": "127EAX27P0009",
+      "Recipient Name": "MAYOINTHEMIX LLC",
+      "Award Amount": 77823.99,
+      "Awarding Agency": "Department of Agriculture",
+      "Awarding Sub Agency": "Forest Service",
       "NAICS": {
         "code": "238990",
         "description": "ALL OTHER SPECIALTY TRADE CONTRACTORS"
       },
       "PSC": {
-        "code": "W038",
-        "description": "LEASE OR RENTAL OF EQUIPMENT- CONSTRUCTION, MINING, EXCAVATING, AND HIGHWAY MAINTENANCE EQUIPMENT"
+        "code": "Z1PC",
+        "description": "MAINTENANCE OF UNIMPROVED REAL PROPERTY (LAND)"
       },
       "Period of Performance Start Date": null,
       "Period of Performance Current End Date": null,
       "Place of Performance City": null,
       "Place of Performance State": null,
-      "Description": "YAO DREDGE CRANE SERVICE",
+      "Description": "THIS IS A CONTRACT TO BUILD A NEW FENCE AROUND THE OLD ADMINISTRATIVE SITE OF THE KIOWA AND RITA BLANCA GRASSLANDS DISTRICT.",
       "Contract Award Type": "PURCHASE ORDER",
-      "generated_internal_id": "CONT_AWD_140RR027P0023_1406_-NONE-_-NONE-",
-      "awarding_agency_id": 209,
-      "agency_slug": "department-of-the-interior"
+      "generated_internal_id": "CONT_AWD_127EAX27P0009_12C2_-NONE-_-NONE-",
+      "awarding_agency_id": 95,
+      "agency_slug": "department-of-agriculture"
     },
     {
-      "internal_id": 368394532,
-      "Award ID": "36C25627P0072",
-      "Recipient Name": "STERILECO LLC",
-      "Award Amount": 19899.0,
+      "internal_id": 190124483,
+      "Award ID": "6973GH27F00259",
+      "Recipient Name": "DUPONT BUILDING, INC.",
+      "Award Amount": 74286.39,
+      "Awarding Agency": "Department of Transportation",
+      "Awarding Sub Agency": "Federal Aviation Administration",
+      "NAICS": {
+        "code": "238990",
+        "description": "ALL OTHER SPECIALTY TRADE CONTRACTORS"
+      },
+      "PSC": {
+        "code": "5410",
+        "description": "PREFABRICATED AND PORTABLE BUILDINGS"
+      },
+      "Period of Performance Start Date": null,
+      "Period of Performance Current End Date": null,
+      "Place of Performance City": null,
+      "Place of Performance State": null,
+      "Description": "DUPONT CONTRACT 6973GH-25-D-00004",
+      "Contract Award Type": "DELIVERY ORDER",
+      "generated_internal_id": "CONT_AWD_6973GH27F00259_6920_6973GH25D00004_6920",
+      "awarding_agency_id": 731,
+      "agency_slug": "department-of-transportation"
+    },
+    {
+      "internal_id": 190414517,
+      "Award ID": "36C24927P0070",
+      "Recipient Name": "A TOTAL SOLUTION LLC",
+      "Award Amount": 60939.0,
       "Awarding Agency": "Department of Veterans Affairs",
       "Awarding Sub Agency": "Department of Veterans Affairs",
       "NAICS": {
@@ -439,204 +314,29 @@
         "description": "PLUMBING, HEATING, AND AIR-CONDITIONING CONTRACTORS"
       },
       "PSC": {
-        "code": "N048",
-        "description": "INSTALLATION OF EQUIPMENT- VALVES"
+        "code": "N059",
+        "description": "INSTALLATION OF EQUIPMENT- ELECTRICAL AND ELECTRONIC EQUIPMENT COMPONENTS"
       },
       "Period of Performance Start Date": null,
       "Period of Performance Current End Date": null,
       "Place of Performance City": null,
       "Place of Performance State": null,
-      "Description": "ISOLATION VALVE INSTALLATION",
+      "Description": "AHU VFD REPLACEMENT",
       "Contract Award Type": "PURCHASE ORDER",
-      "generated_internal_id": "CONT_AWD_36C25627P0072_3600_-NONE-_-NONE-",
+      "generated_internal_id": "CONT_AWD_36C24927P0070_3600_-NONE-_-NONE-",
       "awarding_agency_id": 561,
       "agency_slug": "department-of-veterans-affairs"
     },
     {
-      "internal_id": 368399737,
-      "Award ID": "70ZL1527PCCOD0010",
-      "Recipient Name": "PREMIER EDGE SERVICES LLC",
-      "Award Amount": 19500.0,
-      "Awarding Agency": "Department of Homeland Security",
-      "Awarding Sub Agency": "U.S. Coast Guard",
-      "NAICS": {
-        "code": "238220",
-        "description": "PLUMBING, HEATING, AND AIR-CONDITIONING CONTRACTORS"
-      },
-      "PSC": {
-        "code": "J049",
-        "description": "MAINT/REPAIR/REBUILD OF EQUIPMENT- MAINTENANCE AND REPAIR SHOP EQUIPMENT"
-      },
-      "Period of Performance Start Date": null,
-      "Period of Performance Current End Date": null,
-      "Place of Performance City": null,
-      "Place of Performance State": null,
-      "Description": "STA BURLINGTON HOT WATER BOILER REPLACEMENT",
-      "Contract Award Type": "PURCHASE ORDER",
-      "generated_internal_id": "CONT_AWD_70ZL1527PCCOD0010_7008_-NONE-_-NONE-",
-      "awarding_agency_id": 766,
-      "agency_slug": "department-of-homeland-security"
-    },
-    {
-      "internal_id": 368399741,
-      "Award ID": "70ZL2627CMIAM0009",
-      "Recipient Name": "ARROWHEAD GLOBAL LLC",
-      "Award Amount": 18956.6,
-      "Awarding Agency": "Department of Homeland Security",
-      "Awarding Sub Agency": "U.S. Coast Guard",
-      "NAICS": {
-        "code": "238220",
-        "description": "PLUMBING, HEATING, AND AIR-CONDITIONING CONTRACTORS"
-      },
-      "PSC": {
-        "code": "J041",
-        "description": "MAINT/REPAIR/REBUILD OF EQUIPMENT- REFRIGERATION, AIR CONDITIONING, AND AIR CIRCULATING EQUIPMENT"
-      },
-      "Period of Performance Start Date": null,
-      "Period of Performance Current End Date": null,
-      "Place of Performance City": null,
-      "Place of Performance State": null,
-      "Description": "CONTRACTOR IS TO INSTALL TWO NEW MITSUBISHI BRANDED MINI-SPLIT SYSTEMS AT USCG AIR STATION CLEARWATER",
-      "Contract Award Type": "DEFINITIVE CONTRACT",
-      "generated_internal_id": "CONT_AWD_70ZL2627CMIAM0009_7008_-NONE-_-NONE-",
-      "awarding_agency_id": 766,
-      "agency_slug": "department-of-homeland-security"
-    },
-    {
-      "internal_id": 368394771,
-      "Award ID": "47PJ5427F0038",
-      "Recipient Name": "TK ELEVATOR CORPORATION",
-      "Award Amount": 13181.82,
-      "Awarding Agency": "General Services Administration",
-      "Awarding Sub Agency": "Public Buildings Service",
-      "NAICS": {
-        "code": "238290",
-        "description": "OTHER BUILDING EQUIPMENT CONTRACTORS"
-      },
-      "PSC": {
-        "code": "Z1AA",
-        "description": "MAINTENANCE OF OFFICE BUILDINGS"
-      },
-      "Period of Performance Start Date": null,
-      "Period of Performance Current End Date": null,
-      "Place of Performance City": null,
-      "Place of Performance State": null,
-      "Description": "ELEVATOR FLOOR REPLACEMENT AT ORVILLE WRIGHT BUILDING",
-      "Contract Award Type": "BPA CALL",
-      "generated_internal_id": "CONT_AWD_47PJ5427F0038_4740_47PD0321A0008_4740",
-      "awarding_agency_id": 614,
-      "agency_slug": "general-services-administration"
-    },
-    {
-      "internal_id": 368500727,
-      "Award ID": "70ZL1527PCCOD0009",
-      "Recipient Name": "ISLAND ENERGY INC",
-      "Award Amount": 12063.3,
-      "Awarding Agency": "Department of Homeland Security",
-      "Awarding Sub Agency": "U.S. Coast Guard",
-      "NAICS": {
-        "code": "238290",
-        "description": "OTHER BUILDING EQUIPMENT CONTRACTORS"
-      },
-      "PSC": {
-        "code": "J049",
-        "description": "MAINT/REPAIR/REBUILD OF EQUIPMENT- MAINTENANCE AND REPAIR SHOP EQUIPMENT"
-      },
-      "Period of Performance Start Date": null,
-      "Period of Performance Current End Date": null,
-      "Place of Performance City": null,
-      "Place of Performance State": null,
-      "Description": "PRIORITY 1 - REPLACE BOILER FUEL TANK MULTI- MISSION BLDG STA MENEMSHA",
-      "Contract Award Type": "PURCHASE ORDER",
-      "generated_internal_id": "CONT_AWD_70ZL1527PCCOD0009_7008_-NONE-_-NONE-",
-      "awarding_agency_id": 766,
-      "agency_slug": "department-of-homeland-security"
-    },
-    {
-      "internal_id": 368394221,
-      "Award ID": "19GE5027F0042",
-      "Recipient Name": "WESTPHAL MALER GMBH",
-      "Award Amount": 11163.2,
-      "Awarding Agency": "Department of State",
-      "Awarding Sub Agency": "Department of State",
-      "NAICS": {
-        "code": "238320",
-        "description": "PAINTING AND WALL COVERING CONTRACTORS"
-      },
-      "PSC": {
-        "code": "Z2FA",
-        "description": "REPAIR OR ALTERATION OF FAMILY HOUSING FACILITIES"
-      },
-      "Period of Performance Start Date": null,
-      "Period of Performance Current End Date": null,
-      "Place of Performance City": null,
-      "Place of Performance State": null,
-      "Description": "APT. MAKE READY'S, PAINTING SERVICES",
-      "Contract Award Type": "DELIVERY ORDER",
-      "generated_internal_id": "CONT_AWD_19GE5027F0042_1900_19GE5023D0040_1900",
-      "awarding_agency_id": 315,
-      "agency_slug": "department-of-state"
-    },
-    {
-      "internal_id": 368393785,
-      "Award ID": "140FF027P0038",
-      "Recipient Name": "R & W PLUMBING, LLC",
-      "Award Amount": 9450.0,
+      "internal_id": 190118835,
+      "Award ID": "140D0427F1295",
+      "Recipient Name": "GILLIN COMMERCIAL COATINGS, INC",
+      "Award Amount": 54803.21,
       "Awarding Agency": "Department of the Interior",
       "Awarding Sub Agency": "Departmental Offices",
       "NAICS": {
-        "code": "238220",
-        "description": "PLUMBING, HEATING, AND AIR-CONDITIONING CONTRACTORS"
-      },
-      "PSC": {
-        "code": "Z2JZ",
-        "description": "REPAIR OR ALTERATION OF MISCELLANEOUS BUILDINGS"
-      },
-      "Period of Performance Start Date": null,
-      "Period of Performance Current End Date": null,
-      "Place of Performance City": null,
-      "Place of Performance State": null,
-      "Description": "TX-CADDO LAKE NWR-WATER LINE LEAK",
-      "Contract Award Type": "PURCHASE ORDER",
-      "generated_internal_id": "CONT_AWD_140FF027P0038_1406_-NONE-_-NONE-",
-      "awarding_agency_id": 209,
-      "agency_slug": "department-of-the-interior"
-    },
-    {
-      "internal_id": 368496102,
-      "Award ID": "140A0127P0097",
-      "Recipient Name": "SWIFT AIR, INC.",
-      "Award Amount": 9225.47,
-      "Awarding Agency": "Department of the Interior",
-      "Awarding Sub Agency": "Bureau of Indian Affairs and Bureau of Indian Education",
-      "NAICS": {
-        "code": "238220",
-        "description": "PLUMBING, HEATING, AND AIR-CONDITIONING CONTRACTORS"
-      },
-      "PSC": {
-        "code": "J041",
-        "description": "MAINT/REPAIR/REBUILD OF EQUIPMENT- REFRIGERATION, AIR CONDITIONING, AND AIR CIRCULATING EQUIPMENT"
-      },
-      "Period of Performance Start Date": null,
-      "Period of Performance Current End Date": null,
-      "Place of Performance City": null,
-      "Place of Performance State": null,
-      "Description": "AC UNIT REPAIR FOR WINNEBAGO AGENCY (MDC)",
-      "Contract Award Type": "PURCHASE ORDER",
-      "generated_internal_id": "CONT_AWD_140A0127P0097_1450_-NONE-_-NONE-",
-      "awarding_agency_id": 209,
-      "agency_slug": "department-of-the-interior"
-    },
-    {
-      "internal_id": 367983212,
-      "Award ID": "140A1627P0081",
-      "Recipient Name": "MIDLAND MECHANICAL INC",
-      "Award Amount": 8329.0,
-      "Awarding Agency": "Department of the Interior",
-      "Awarding Sub Agency": "Bureau of Indian Affairs and Bureau of Indian Education",
-      "NAICS": {
-        "code": "238220",
-        "description": "PLUMBING, HEATING, AND AIR-CONDITIONING CONTRACTORS"
+        "code": "238320",
+        "description": "PAINTING AND WALL COVERING CONTRACTORS"
       },
       "PSC": {
         "code": "Z2AA",
@@ -646,42 +346,17 @@
       "Period of Performance Current End Date": null,
       "Place of Performance City": null,
       "Place of Performance State": null,
-      "Description": "BUSBY YOUTH SERVICES HVAC",
-      "Contract Award Type": "PURCHASE ORDER",
-      "generated_internal_id": "CONT_AWD_140A1627P0081_1450_-NONE-_-NONE-",
+      "Description": "PAINTING TASK ORDER TO STEWART LEE UDALL BUILDING FOR 1ST, 2ND FLOOR AND 7TH FLOOR",
+      "Contract Award Type": "DELIVERY ORDER",
+      "generated_internal_id": "CONT_AWD_140D0427F1295_1406_140D0423D0089_1406",
       "awarding_agency_id": 209,
       "agency_slug": "department-of-the-interior"
     },
     {
-      "internal_id": 368496157,
-      "Award ID": "140FF027P0078",
-      "Recipient Name": "G.S. BOSTIC PAINTING LLC",
-      "Award Amount": 7450.0,
-      "Awarding Agency": "Department of the Interior",
-      "Awarding Sub Agency": "Departmental Offices",
-      "NAICS": {
-        "code": "238320",
-        "description": "PAINTING AND WALL COVERING CONTRACTORS"
-      },
-      "PSC": {
-        "code": "J080",
-        "description": "MAINT/REPAIR/REBUILD OF EQUIPMENT- BRUSHES, PAINTS, SEALERS, AND ADHESIVES"
-      },
-      "Period of Performance Start Date": null,
-      "Period of Performance Current End Date": null,
-      "Place of Performance City": null,
-      "Place of Performance State": null,
-      "Description": "MA-FWS GREAT MEADOWS NWR-WALL REPAIRS AND PAINTING",
-      "Contract Award Type": "PURCHASE ORDER",
-      "generated_internal_id": "CONT_AWD_140FF027P0078_1406_-NONE-_-NONE-",
-      "awarding_agency_id": 209,
-      "agency_slug": "department-of-the-interior"
-    },
-    {
-      "internal_id": 367984080,
-      "Award ID": "47PE5627F0039",
-      "Recipient Name": "CMC & MAINTENANCE INC",
-      "Award Amount": 7179.01,
+      "internal_id": 190119770,
+      "Award ID": "47PD5527F0079",
+      "Recipient Name": "MULTI AIR SERVICES ENGINEERS, CORP",
+      "Award Amount": 51280.76,
       "Awarding Agency": "General Services Administration",
       "Awarding Sub Agency": "Public Buildings Service",
       "NAICS": {
@@ -696,72 +371,322 @@
       "Period of Performance Current End Date": null,
       "Place of Performance City": null,
       "Place of Performance State": null,
-      "Description": "DRY FIRE SYSTEM REPAIR, WALTER H. RICE FEDERAL BUILDING AND UNITED STATES COURTHOUSE, 200 W 2ND STREET, DAYTON, OH.",
-      "Contract Award Type": "DELIVERY ORDER",
-      "generated_internal_id": "CONT_AWD_47PE5627F0039_4740_47PF0020D0006_4740",
+      "Description": "PERFORM 4 REPAIR PROJECTS FOR NAKAMURA US COURTHOUSE AND SEATTLE US COURTHOUSE IN SEATTLE, WA.",
+      "Contract Award Type": "BPA CALL",
+      "generated_internal_id": "CONT_AWD_47PD5527F0079_4740_47PL0222A0008_4740",
       "awarding_agency_id": 614,
       "agency_slug": "general-services-administration"
     },
     {
-      "internal_id": 368393848,
-      "Award ID": "140PP027P0024",
-      "Recipient Name": "API GROUP LIFE SAFETY USA LLC",
-      "Award Amount": 6730.0,
-      "Awarding Agency": "Department of the Interior",
-      "Awarding Sub Agency": "Departmental Offices",
+      "internal_id": 190372903,
+      "Award ID": "19RS5027P0077",
+      "Recipient Name": "MISCELLANEOUS FOREIGN AWARDEES",
+      "Award Amount": 49599.02,
+      "Awarding Agency": "Department of State",
+      "Awarding Sub Agency": "Department of State",
       "NAICS": {
-        "code": "238220",
-        "description": "PLUMBING, HEATING, AND AIR-CONDITIONING CONTRACTORS"
+        "code": "238330",
+        "description": "FLOORING CONTRACTORS"
       },
       "PSC": {
-        "code": "H312",
-        "description": "INSPECTION- FIRE CONTROL EQUIPMENT"
+        "code": "Z2AA",
+        "description": "REPAIR OR ALTERATION OF OFFICE BUILDINGS"
       },
       "Period of Performance Start Date": null,
       "Period of Performance Current End Date": null,
       "Place of Performance City": null,
       "Place of Performance State": null,
-      "Description": "14422 BADL FIRE SUPPRESSION SYSTEMS ANNU",
+      "Description": "FLOOR REPLACEMENT",
       "Contract Award Type": "PURCHASE ORDER",
-      "generated_internal_id": "CONT_AWD_140PP027P0024_1406_-NONE-_-NONE-",
-      "awarding_agency_id": 209,
-      "agency_slug": "department-of-the-interior"
+      "generated_internal_id": "CONT_AWD_19RS5027P0077_1900_-NONE-_-NONE-",
+      "awarding_agency_id": 315,
+      "agency_slug": "department-of-state"
     },
     {
-      "internal_id": 368393786,
-      "Award ID": "140FF027P0087",
-      "Recipient Name": "ABM MECHANICAL INC",
-      "Award Amount": 5918.0,
-      "Awarding Agency": "Department of the Interior",
-      "Awarding Sub Agency": "Departmental Offices",
+      "internal_id": 190373127,
+      "Award ID": "36C25227P0075",
+      "Recipient Name": "HITE FEDERAL LLC",
+      "Award Amount": 41010.0,
+      "Awarding Agency": "Department of Veterans Affairs",
+      "Awarding Sub Agency": "Department of Veterans Affairs",
       "NAICS": {
         "code": "238220",
         "description": "PLUMBING, HEATING, AND AIR-CONDITIONING CONTRACTORS"
       },
       "PSC": {
-        "code": "J045",
-        "description": "MAINT/REPAIR/REBUILD OF EQUIPMENT- PLUMBING, HEATING, AND WASTE DISPOSAL EQUIPMENT"
+        "code": "J041",
+        "description": "MAINT/REPAIR/REBUILD OF EQUIPMENT- REFRIGERATION, AIR CONDITIONING, AND AIR CIRCULATING EQUIPMENT"
       },
       "Period of Performance Start Date": null,
       "Period of Performance Current End Date": null,
       "Place of Performance City": null,
       "Place of Performance State": null,
-      "Description": "ME-FWS MAINE COASTAL-REPAIR HEATING SYS",
+      "Description": "OEM-APPROVED REPLACEMENT OF CONDENSER COIL REPLACEMENT FOR CHILLER CIRCUITS 1 AND 2 AT VAIHCS BUILDING 14.",
       "Contract Award Type": "PURCHASE ORDER",
-      "generated_internal_id": "CONT_AWD_140FF027P0087_1406_-NONE-_-NONE-",
+      "generated_internal_id": "CONT_AWD_36C25227P0075_3600_-NONE-_-NONE-",
+      "awarding_agency_id": 561,
+      "agency_slug": "department-of-veterans-affairs"
+    },
+    {
+      "internal_id": 190038085,
+      "Award ID": "47PE5527F0084",
+      "Recipient Name": "TK ELEVATOR CORP",
+      "Award Amount": 39280.0,
+      "Awarding Agency": "General Services Administration",
+      "Awarding Sub Agency": "Public Buildings Service",
+      "NAICS": {
+        "code": "238290",
+        "description": "OTHER BUILDING EQUIPMENT CONTRACTORS"
+      },
+      "PSC": {
+        "code": "J039",
+        "description": "MAINT/REPAIR/REBUILD OF EQUIPMENT- MATERIALS HANDLING EQUIPMENT"
+      },
+      "Period of Performance Start Date": null,
+      "Period of Performance Current End Date": null,
+      "Place of Performance City": null,
+      "Place of Performance State": null,
+      "Description": "THE PURPOSE OF THIS PROJECT IS FOR THE FOR THE INSTALLATION OF ELEVATOR PINCH GUARDS AT THE RBR GA0121ZZ.",
+      "Contract Award Type": "DELIVERY ORDER",
+      "generated_internal_id": "CONT_AWD_47PE5527F0084_4740_47PG0818D0001_4740",
+      "awarding_agency_id": 614,
+      "agency_slug": "general-services-administration"
+    },
+    {
+      "internal_id": 190119584,
+      "Award ID": "36C25027P0145",
+      "Recipient Name": "SHAMBAUGH & SON, L.P",
+      "Award Amount": 32347.2,
+      "Awarding Agency": "Department of Veterans Affairs",
+      "Awarding Sub Agency": "Department of Veterans Affairs",
+      "NAICS": {
+        "code": "238220",
+        "description": "PLUMBING, HEATING, AND AIR-CONDITIONING CONTRACTORS"
+      },
+      "PSC": {
+        "code": "J041",
+        "description": "MAINT/REPAIR/REBUILD OF EQUIPMENT- REFRIGERATION, AIR CONDITIONING, AND AIR CIRCULATING EQUIPMENT"
+      },
+      "Period of Performance Start Date": null,
+      "Period of Performance Current End Date": null,
+      "Place of Performance City": null,
+      "Place of Performance State": null,
+      "Description": "12 WEEK BMS SERVICE CONTRACT",
+      "Contract Award Type": "PURCHASE ORDER",
+      "generated_internal_id": "CONT_AWD_36C25027P0145_3600_-NONE-_-NONE-",
+      "awarding_agency_id": 561,
+      "agency_slug": "department-of-veterans-affairs"
+    },
+    {
+      "internal_id": 190036916,
+      "Award ID": "15B60627P00000017",
+      "Recipient Name": "HCI SYSTEMS, INC.",
+      "Award Amount": 28920.0,
+      "Awarding Agency": "Department of Justice",
+      "Awarding Sub Agency": "Federal Prison System / Bureau of Prisons",
+      "NAICS": {
+        "code": "238290",
+        "description": "OTHER BUILDING EQUIPMENT CONTRACTORS"
+      },
+      "PSC": {
+        "code": "R707",
+        "description": "SUPPORT- MANAGEMENT: CONTRACT/PROCUREMENT/ACQUISITION SUPPORT"
+      },
+      "Period of Performance Start Date": null,
+      "Period of Performance Current End Date": null,
+      "Place of Performance City": null,
+      "Place of Performance State": null,
+      "Description": "PZ/24Z6AW5 UPGRADE ELEVATORS SAM OK",
+      "Contract Award Type": "PURCHASE ORDER",
+      "generated_internal_id": "CONT_AWD_15B60627P00000017_1540_-NONE-_-NONE-",
+      "awarding_agency_id": 252,
+      "agency_slug": "department-of-justice"
+    },
+    {
+      "internal_id": 190414098,
+      "Award ID": "15UV1C27P00000121",
+      "Recipient Name": "NR PROPERTY SERVICES LLC",
+      "Award Amount": 26430.0,
+      "Awarding Agency": "Department of Justice",
+      "Awarding Sub Agency": "Federal Prison Industries / Unicor",
+      "NAICS": {
+        "code": "238290",
+        "description": "OTHER BUILDING EQUIPMENT CONTRACTORS"
+      },
+      "PSC": {
+        "code": "J056",
+        "description": "MAINT/REPAIR/REBUILD OF EQUIPMENT- CONSTRUCTION AND BUILDING MATERIALS"
+      },
+      "Period of Performance Start Date": null,
+      "Period of Performance Current End Date": null,
+      "Place of Performance City": null,
+      "Place of Performance State": null,
+      "Description": "ROLLUP DOOR INSTALL",
+      "Contract Award Type": "PURCHASE ORDER",
+      "generated_internal_id": "CONT_AWD_15UV1C27P00000121_1542_-NONE-_-NONE-",
+      "awarding_agency_id": 252,
+      "agency_slug": "department-of-justice"
+    },
+    {
+      "internal_id": 190372597,
+      "Award ID": "15B51327P00000013",
+      "Recipient Name": "TRANE U.S. INC.",
+      "Award Amount": 26230.0,
+      "Awarding Agency": "Department of Justice",
+      "Awarding Sub Agency": "Federal Prison System / Bureau of Prisons",
+      "NAICS": {
+        "code": "238220",
+        "description": "PLUMBING, HEATING, AND AIR-CONDITIONING CONTRACTORS"
+      },
+      "PSC": {
+        "code": "2930",
+        "description": "ENGINE COOLING SYSTEM COMPONENTS, NONAIRCRAFT"
+      },
+      "Period of Performance Start Date": null,
+      "Period of Performance Current End Date": null,
+      "Place of Performance City": null,
+      "Place of Performance State": null,
+      "Description": "SCHEDULED SERVICE CHILLER REPAIR PROJECT 27Z5AY9",
+      "Contract Award Type": "PURCHASE ORDER",
+      "generated_internal_id": "CONT_AWD_15B51327P00000013_1540_-NONE-_-NONE-",
+      "awarding_agency_id": 252,
+      "agency_slug": "department-of-justice"
+    },
+    {
+      "internal_id": 190372615,
+      "Award ID": "15B62027P00000021",
+      "Recipient Name": "SUMMIT FIRE & SECURITY LLC",
+      "Award Amount": 20835.0,
+      "Awarding Agency": "Department of Justice",
+      "Awarding Sub Agency": "Federal Prison System / Bureau of Prisons",
+      "NAICS": {
+        "code": "238220",
+        "description": "PLUMBING, HEATING, AND AIR-CONDITIONING CONTRACTORS"
+      },
+      "PSC": {
+        "code": "J042",
+        "description": "MAINT/REPAIR/REBUILD OF EQUIP- FIRE FIGHTING/RESCUE/SAFETY EQUIP; ENVIRON PROTECT EQUIP/MATLS"
+      },
+      "Period of Performance Start Date": null,
+      "Period of Performance Current End Date": null,
+      "Place of Performance City": null,
+      "Place of Performance State": null,
+      "Description": "SUMMIT FIRE-FY27-FIRE SUPPRESSION-POA EO 14398",
+      "Contract Award Type": "PURCHASE ORDER",
+      "generated_internal_id": "CONT_AWD_15B62027P00000021_1540_-NONE-_-NONE-",
+      "awarding_agency_id": 252,
+      "agency_slug": "department-of-justice"
+    },
+    {
+      "internal_id": 190119360,
+      "Award ID": "19SF7527P0107",
+      "Recipient Name": "LUNGA RENOVATORS (PTY) LTD",
+      "Award Amount": 17341.86,
+      "Awarding Agency": "Department of State",
+      "Awarding Sub Agency": "Department of State",
+      "NAICS": {
+        "code": "238320",
+        "description": "PAINTING AND WALL COVERING CONTRACTORS"
+      },
+      "PSC": {
+        "code": "Z1FA",
+        "description": "MAINTENANCE OF FAMILY HOUSING FACILITIES"
+      },
+      "Period of Performance Start Date": null,
+      "Period of Performance Current End Date": null,
+      "Place of Performance City": null,
+      "Place of Performance State": null,
+      "Description": "WATERPROOFING ROOF",
+      "Contract Award Type": "PURCHASE ORDER",
+      "generated_internal_id": "CONT_AWD_19SF7527P0107_1900_-NONE-_-NONE-",
+      "awarding_agency_id": 315,
+      "agency_slug": "department-of-state"
+    },
+    {
+      "internal_id": 190372896,
+      "Award ID": "19N06027P0161",
+      "Recipient Name": "MISCELLANEOUS FOREIGN AWARDEES",
+      "Award Amount": 15176.79,
+      "Awarding Agency": "Department of State",
+      "Awarding Sub Agency": "Department of State",
+      "NAICS": {
+        "code": "238220",
+        "description": "PLUMBING, HEATING, AND AIR-CONDITIONING CONTRACTORS"
+      },
+      "PSC": {
+        "code": "6830",
+        "description": "GASES: COMPRESSED AND LIQUEFIED"
+      },
+      "Period of Performance Start Date": null,
+      "Period of Performance Current End Date": null,
+      "Place of Performance City": null,
+      "Place of Performance State": null,
+      "Description": "PR16404600: FAC: NEC - REFRIGERANT COMPOUND CHILLER",
+      "Contract Award Type": "PURCHASE ORDER",
+      "generated_internal_id": "CONT_AWD_19N06027P0161_1900_-NONE-_-NONE-",
+      "awarding_agency_id": 315,
+      "agency_slug": "department-of-state"
+    },
+    {
+      "internal_id": 190124622,
+      "Award ID": "70ZH1527PCGA00009",
+      "Recipient Name": "A&AJ SERVICES LLC",
+      "Award Amount": 14000.0,
+      "Awarding Agency": "Department of Homeland Security",
+      "Awarding Sub Agency": "U.S. Coast Guard",
+      "NAICS": {
+        "code": "238330",
+        "description": "FLOORING CONTRACTORS"
+      },
+      "PSC": {
+        "code": "S299",
+        "description": "HOUSEKEEPING- OTHER"
+      },
+      "Period of Performance Start Date": null,
+      "Period of Performance Current End Date": null,
+      "Place of Performance City": null,
+      "Place of Performance State": null,
+      "Description": "FLOOR REFINISHING SERVICES, BASE PLUS 4 OPTION YEARS",
+      "Contract Award Type": "PURCHASE ORDER",
+      "generated_internal_id": "CONT_AWD_70ZH1527PCGA00009_7008_-NONE-_-NONE-",
+      "awarding_agency_id": 766,
+      "agency_slug": "department-of-homeland-security"
+    },
+    {
+      "internal_id": 190413712,
+      "Award ID": "140D0427PP008",
+      "Recipient Name": "NR PROPERTY SERVICES LLC",
+      "Award Amount": 13250.0,
+      "Awarding Agency": "Department of the Interior",
+      "Awarding Sub Agency": "Departmental Offices",
+      "NAICS": {
+        "code": "238290",
+        "description": "OTHER BUILDING EQUIPMENT CONTRACTORS"
+      },
+      "PSC": {
+        "code": "J056",
+        "description": "MAINT/REPAIR/REBUILD OF EQUIPMENT- CONSTRUCTION AND BUILDING MATERIALS"
+      },
+      "Period of Performance Start Date": null,
+      "Period of Performance Current End Date": null,
+      "Place of Performance City": null,
+      "Place of Performance State": null,
+      "Description": "NPS NACE GARAGE REPAIR",
+      "Contract Award Type": "PURCHASE ORDER",
+      "generated_internal_id": "CONT_AWD_140D0427PP008_1406_-NONE-_-NONE-",
       "awarding_agency_id": 209,
       "agency_slug": "department-of-the-interior"
     },
     {
-      "internal_id": 367983252,
-      "Award ID": "140FF027P0066",
-      "Recipient Name": "TEXAS AIRSYSTEMS LLC",
-      "Award Amount": 3767.38,
-      "Awarding Agency": "Department of the Interior",
-      "Awarding Sub Agency": "Departmental Offices",
+      "internal_id": 190417533,
+      "Award ID": "70B03C27P00000044",
+      "Recipient Name": "AWP, INC.",
+      "Award Amount": 13200.0,
+      "Awarding Agency": "Department of Homeland Security",
+      "Awarding Sub Agency": "U.S. Customs and Border Protection",
       "NAICS": {
-        "code": "238220",
-        "description": "PLUMBING, HEATING, AND AIR-CONDITIONING CONTRACTORS"
+        "code": "238990",
+        "description": "ALL OTHER SPECIALTY TRADE CONTRACTORS"
       },
       "PSC": {
         "code": "Z1AZ",
@@ -771,19 +696,169 @@
       "Period of Performance Current End Date": null,
       "Place of Performance City": null,
       "Place of Performance State": null,
-      "Description": "TX-ARANSAS/MAT ISL NWR- EMERGENCY HVAC REPAIR",
+      "Description": "SIGN RELOCATION.",
       "Contract Award Type": "PURCHASE ORDER",
-      "generated_internal_id": "CONT_AWD_140FF027P0066_1406_-NONE-_-NONE-",
-      "awarding_agency_id": 209,
-      "agency_slug": "department-of-the-interior"
+      "generated_internal_id": "CONT_AWD_70B03C27P00000044_7014_-NONE-_-NONE-",
+      "awarding_agency_id": 766,
+      "agency_slug": "department-of-homeland-security"
     },
     {
-      "internal_id": 368497065,
-      "Award ID": "36C26327P0085",
-      "Recipient Name": "MARK-VII ENTERPRISES, INC.",
-      "Award Amount": 3600.0,
+      "internal_id": 190417619,
+      "Award ID": "70US0927P70093095",
+      "Recipient Name": "SCHINDLER ELEVATOR CORPORATION",
+      "Award Amount": 11134.8,
+      "Awarding Agency": "Department of Homeland Security",
+      "Awarding Sub Agency": "U.S. Secret Service",
+      "NAICS": {
+        "code": "238290",
+        "description": "OTHER BUILDING EQUIPMENT CONTRACTORS"
+      },
+      "PSC": {
+        "code": "J049",
+        "description": "MAINT/REPAIR/REBUILD OF EQUIPMENT- MAINTENANCE AND REPAIR SHOP EQUIPMENT"
+      },
+      "Period of Performance Start Date": null,
+      "Period of Performance Current End Date": null,
+      "Place of Performance City": null,
+      "Place of Performance State": null,
+      "Description": "THE PURPOSE OF THIS PURCHASE ORDER IS FOR ELEVATOR TECHNICIAN SERVICES.",
+      "Contract Award Type": "PURCHASE ORDER",
+      "generated_internal_id": "CONT_AWD_70US0927P70093095_7009_-NONE-_-NONE-",
+      "awarding_agency_id": 766,
+      "agency_slug": "department-of-homeland-security"
+    },
+    {
+      "internal_id": 190053856,
+      "Award ID": "70Z0G327PEOF10002",
+      "Recipient Name": "HAWAIIAN CRANE & RIGGING, LTD.",
+      "Award Amount": 9007.33,
+      "Awarding Agency": "Department of Homeland Security",
+      "Awarding Sub Agency": "U.S. Coast Guard",
+      "NAICS": {
+        "code": "238990",
+        "description": "ALL OTHER SPECIALTY TRADE CONTRACTORS"
+      },
+      "PSC": {
+        "code": "W099",
+        "description": "LEASE OR RENTAL OF EQUIPMENT- MISCELLANEOUS"
+      },
+      "Period of Performance Start Date": null,
+      "Period of Performance Current End Date": null,
+      "Place of Performance City": null,
+      "Place of Performance State": null,
+      "Description": "SERVICES: CRANE SERVICES TO SUPPORT TACTICAL AIR NAVIGATION (TACAN) ANTENNA INSPECTION ONBOARD USCGC MIDGETT.",
+      "Contract Award Type": "PURCHASE ORDER",
+      "generated_internal_id": "CONT_AWD_70Z0G327PEOF10002_7008_-NONE-_-NONE-",
+      "awarding_agency_id": 766,
+      "agency_slug": "department-of-homeland-security"
+    },
+    {
+      "internal_id": 190414415,
+      "Award ID": "36C24227P0207",
+      "Recipient Name": "BRONCO INDUSTRIAL LLC",
+      "Award Amount": 8516.0,
       "Awarding Agency": "Department of Veterans Affairs",
       "Awarding Sub Agency": "Department of Veterans Affairs",
+      "NAICS": {
+        "code": "238220",
+        "description": "PLUMBING, HEATING, AND AIR-CONDITIONING CONTRACTORS"
+      },
+      "PSC": {
+        "code": "J041",
+        "description": "MAINT/REPAIR/REBUILD OF EQUIPMENT- REFRIGERATION, AIR CONDITIONING, AND AIR CIRCULATING EQUIPMENT"
+      },
+      "Period of Performance Start Date": null,
+      "Period of Performance Current End Date": null,
+      "Place of Performance City": null,
+      "Place of Performance State": null,
+      "Description": "LYONS VAMC - 6INCH STEAM VALVE REPLACEMENT",
+      "Contract Award Type": "PURCHASE ORDER",
+      "generated_internal_id": "CONT_AWD_36C24227P0207_3600_-NONE-_-NONE-",
+      "awarding_agency_id": 561,
+      "agency_slug": "department-of-veterans-affairs"
+    },
+    {
+      "internal_id": 190414725,
+      "Award ID": "47PE5627F0114",
+      "Recipient Name": "CMC & MAINTENANCE INC",
+      "Award Amount": 8349.42,
+      "Awarding Agency": "General Services Administration",
+      "Awarding Sub Agency": "Public Buildings Service",
+      "NAICS": {
+        "code": "238220",
+        "description": "PLUMBING, HEATING, AND AIR-CONDITIONING CONTRACTORS"
+      },
+      "PSC": {
+        "code": "Z1AA",
+        "description": "MAINTENANCE OF OFFICE BUILDINGS"
+      },
+      "Period of Performance Start Date": null,
+      "Period of Performance Current End Date": null,
+      "Place of Performance City": null,
+      "Place of Performance State": null,
+      "Description": "TASK ORDER FOR OPERATIONS & MAINTENANCE REPAIR SERVICES FOR THE 3RD FLOOR ROOF ACCESS LANDING AREA AT THE WALTER RICE FEDERAL BUILDING AND COURTHOUSE IN DAYTON, OHIO.",
+      "Contract Award Type": "DELIVERY ORDER",
+      "generated_internal_id": "CONT_AWD_47PE5627F0114_4740_47PF0020D0006_4740",
+      "awarding_agency_id": 614,
+      "agency_slug": "general-services-administration"
+    },
+    {
+      "internal_id": 190414716,
+      "Award ID": "47PE5427F0084",
+      "Recipient Name": "MULTI AIR SERVICES ENGINEERS, CORP",
+      "Award Amount": 7700.0,
+      "Awarding Agency": "General Services Administration",
+      "Awarding Sub Agency": "Public Buildings Service",
+      "NAICS": {
+        "code": "238220",
+        "description": "PLUMBING, HEATING, AND AIR-CONDITIONING CONTRACTORS"
+      },
+      "PSC": {
+        "code": "Z1AA",
+        "description": "MAINTENANCE OF OFFICE BUILDINGS"
+      },
+      "Period of Performance Start Date": null,
+      "Period of Performance Current End Date": null,
+      "Place of Performance City": null,
+      "Place of Performance State": null,
+      "Description": "THE STONE FACADE AND MASONRY WILL BE PERFORMED AT THE FORD FEDERAL BUILDING IN GRAND RAPIDS, MI.",
+      "Contract Award Type": "DELIVERY ORDER",
+      "generated_internal_id": "CONT_AWD_47PE5427F0084_4740_47PF0020D0005_4740",
+      "awarding_agency_id": 614,
+      "agency_slug": "general-services-administration"
+    },
+    {
+      "internal_id": 190414308,
+      "Award ID": "28321327FDS030019",
+      "Recipient Name": "KCORP RELIANCE COMPANY, INC.",
+      "Award Amount": 6752.03,
+      "Awarding Agency": "Social Security Administration",
+      "Awarding Sub Agency": "Social Security Administration",
+      "NAICS": {
+        "code": "238220",
+        "description": "PLUMBING, HEATING, AND AIR-CONDITIONING CONTRACTORS"
+      },
+      "PSC": {
+        "code": "Z1AA",
+        "description": "MAINTENANCE OF OFFICE BUILDINGS"
+      },
+      "Period of Performance Start Date": null,
+      "Period of Performance Current End Date": null,
+      "Place of Performance City": null,
+      "Place of Performance State": null,
+      "Description": "PROVIDE LABOR, MATERIAL, AND EQUIPMENT TO DRAIN AND DISPOSE OF THE EXISTING COMPRESSOR OIL, REPLACE THE OIL FILTER ELEMENT, O-RINGS, AND OIL RETURN FILTER DRIER, AND REFILL WITH YORK OEM OIL. RESTART THE CHILLER, VERIFY OIL PRESSURE AND TEMPERATURE,",
+      "Contract Award Type": "DELIVERY ORDER",
+      "generated_internal_id": "CONT_AWD_28321327FDS030019_2800_28321325D00060007_2800",
+      "awarding_agency_id": 539,
+      "agency_slug": "social-security-administration"
+    },
+    {
+      "internal_id": 190036704,
+      "Award ID": "15B21827P00000010",
+      "Recipient Name": "KENDALL BOILER AND TANK COMPANY, INC.",
+      "Award Amount": 6400.0,
+      "Awarding Agency": "Department of Justice",
+      "Awarding Sub Agency": "Federal Prison System / Bureau of Prisons",
       "NAICS": {
         "code": "238220",
         "description": "PLUMBING, HEATING, AND AIR-CONDITIONING CONTRACTORS"
@@ -796,22 +871,122 @@
       "Period of Performance Current End Date": null,
       "Place of Performance City": null,
       "Place of Performance State": null,
-      "Description": "REPAIR OF EXISTING BACKFLOW VALVE.",
+      "Description": "FY27 FCI BERLIN EMERGENCY REPAIR OF BOILER 1 TUBES IN POWERHOUSE.",
       "Contract Award Type": "PURCHASE ORDER",
-      "generated_internal_id": "CONT_AWD_36C26327P0085_3600_-NONE-_-NONE-",
+      "generated_internal_id": "CONT_AWD_15B21827P00000010_1540_-NONE-_-NONE-",
+      "awarding_agency_id": 252,
+      "agency_slug": "department-of-justice"
+    },
+    {
+      "internal_id": 190119049,
+      "Award ID": "15B61727P00000058",
+      "Recipient Name": "JERRY'S MECHANICAL INC.",
+      "Award Amount": 5510.0,
+      "Awarding Agency": "Department of Justice",
+      "Awarding Sub Agency": "Federal Prison System / Bureau of Prisons",
+      "NAICS": {
+        "code": "238220",
+        "description": "PLUMBING, HEATING, AND AIR-CONDITIONING CONTRACTORS"
+      },
+      "PSC": {
+        "code": "J045",
+        "description": "MAINT/REPAIR/REBUILD OF EQUIPMENT- PLUMBING, HEATING, AND WASTE DISPOSAL EQUIPMENT"
+      },
+      "Period of Performance Start Date": null,
+      "Period of Performance Current End Date": null,
+      "Place of Performance City": null,
+      "Place of Performance State": null,
+      "Description": "FCC LOMPOC BACKFLOW INSPECTIONS",
+      "Contract Award Type": "PURCHASE ORDER",
+      "generated_internal_id": "CONT_AWD_15B61727P00000058_1540_-NONE-_-NONE-",
+      "awarding_agency_id": 252,
+      "agency_slug": "department-of-justice"
+    },
+    {
+      "internal_id": 190118895,
+      "Award ID": "140PP027P0044",
+      "Recipient Name": "A/C SERVICES & MECHANICAL LLC",
+      "Award Amount": 4501.0,
+      "Awarding Agency": "Department of the Interior",
+      "Awarding Sub Agency": "Departmental Offices",
+      "NAICS": {
+        "code": "238220",
+        "description": "PLUMBING, HEATING, AND AIR-CONDITIONING CONTRACTORS"
+      },
+      "PSC": {
+        "code": "J041",
+        "description": "MAINT/REPAIR/REBUILD OF EQUIPMENT- REFRIGERATION, AIR CONDITIONING, AND AIR CIRCULATING EQUIPMENT"
+      },
+      "Period of Performance Start Date": null,
+      "Period of Performance Current End Date": null,
+      "Place of Performance City": null,
+      "Place of Performance State": null,
+      "Description": "EO 14398 - SERVICE, EMERGENCY HVAC REPAIRS @ PERI",
+      "Contract Award Type": "PURCHASE ORDER",
+      "generated_internal_id": "CONT_AWD_140PP027P0044_1406_-NONE-_-NONE-",
+      "awarding_agency_id": 209,
+      "agency_slug": "department-of-the-interior"
+    },
+    {
+      "internal_id": 190053862,
+      "Award ID": "70ZL2827PNEWO0015",
+      "Recipient Name": "GULF CONSTRUCTION CO LLC",
+      "Award Amount": 3900.0,
+      "Awarding Agency": "Department of Homeland Security",
+      "Awarding Sub Agency": "U.S. Coast Guard",
+      "NAICS": {
+        "code": "238220",
+        "description": "PLUMBING, HEATING, AND AIR-CONDITIONING CONTRACTORS"
+      },
+      "PSC": {
+        "code": "Z2AZ",
+        "description": "REPAIR OR ALTERATION OF OTHER ADMINISTRATIVE FACILITIES AND SERVICE BUILDINGS"
+      },
+      "Period of Performance Start Date": null,
+      "Period of Performance Current End Date": null,
+      "Place of Performance City": null,
+      "Place of Performance State": null,
+      "Description": "REPAIR REMEDIATION OF STORM DAMAGE TO THE STATIONS MULTIPURPOSE BUILDING",
+      "Contract Award Type": "PURCHASE ORDER",
+      "generated_internal_id": "CONT_AWD_70ZL2827PNEWO0015_7008_-NONE-_-NONE-",
+      "awarding_agency_id": 766,
+      "agency_slug": "department-of-homeland-security"
+    },
+    {
+      "internal_id": 190373055,
+      "Award ID": "36C24527P0130",
+      "Recipient Name": "HAVTECH SERVICE LLC",
+      "Award Amount": 3525.0,
+      "Awarding Agency": "Department of Veterans Affairs",
+      "Awarding Sub Agency": "Department of Veterans Affairs",
+      "NAICS": {
+        "code": "238220",
+        "description": "PLUMBING, HEATING, AND AIR-CONDITIONING CONTRACTORS"
+      },
+      "PSC": {
+        "code": "J041",
+        "description": "MAINT/REPAIR/REBUILD OF EQUIPMENT- REFRIGERATION, AIR CONDITIONING, AND AIR CIRCULATING EQUIPMENT"
+      },
+      "Period of Performance Start Date": null,
+      "Period of Performance Current End Date": null,
+      "Place of Performance City": null,
+      "Place of Performance State": null,
+      "Description": "EMERGENCY PROGRAMING SERVICES",
+      "Contract Award Type": "PURCHASE ORDER",
+      "generated_internal_id": "CONT_AWD_36C24527P0130_3600_-NONE-_-NONE-",
       "awarding_agency_id": 561,
       "agency_slug": "department-of-veterans-affairs"
     },
     {
-      "internal_id": 367983336,
-      "Award ID": "15B21727F00000030",
-      "Recipient Name": "WYATT ELEVATOR CO",
-      "Award Amount": 0.0,
-      "Awarding Agency": "Department of Justice",
-      "Awarding Sub Agency": "Federal Prison System / Bureau of Prisons",
+      "internal_id": 190038094,
+      "Award ID": "47PE5627F0112",
+      "Recipient Name": "CMC & MAINTENANCE INC",
+      "Award Amount": 3313.6,
+      "Awarding Agency": "General Services Administration",
+      "Awarding Sub Agency": "Public Buildings Service",
       "NAICS": {
-        "code": "238290",
-        "description": "OTHER BUILDING EQUIPMENT CONTRACTORS"
+        "code": "238220",
+        "description": "PLUMBING, HEATING, AND AIR-CONDITIONING CONTRACTORS"
       },
       "PSC": {
         "code": "Z1AA",
@@ -821,11 +996,11 @@
       "Period of Performance Current End Date": null,
       "Place of Performance City": null,
       "Place of Performance State": null,
-      "Description": "FDC PHILADELPHIA:  ELEVATOR MAINTENANCE FOR FY27",
+      "Description": "AWARD- UNITED STATES DISTRICT COURTS COURTROOM 2 DOOR REPAIR-RICE COURTHOUSE IN DAYTON, OHIO",
       "Contract Award Type": "DELIVERY ORDER",
-      "generated_internal_id": "CONT_AWD_15B21727F00000030_1540_15BFA024D00000013_1540",
-      "awarding_agency_id": 252,
-      "agency_slug": "department-of-justice"
+      "generated_internal_id": "CONT_AWD_47PE5627F0112_4740_47PF0020D0006_4740",
+      "awarding_agency_id": 614,
+      "agency_slug": "general-services-administration"
     }
   ],
   "page_metadata": {

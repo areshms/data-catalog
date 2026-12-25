@@ -1,16 +1,16 @@
 {
-  "fetched_at": "2026-12-05T16:20:44Z",
-  "date_label": "2026-12-05",
-  "row_count": 2372,
+  "fetched_at": "2026-12-24T11:00:03Z",
+  "date_label": "2026-12-24",
+  "row_count": 330,
   "sources": [
     "columbus_permits",
     "columbus_enforcement",
     "cleveland_permits"
   ],
-  "csv_sha256": "f60ee6293e5d114e1bf77f2edf632fb5a3043054aafa5615c1e7cb47087689a9",
+  "csv_sha256": "3a19aa261fa4477e2eb48a19e78c52b0f63dc0da8ce1c310d7c482f15e1aa5f8",
   "source_verdicts": {
     "columbus_permits": "2000 rows fetched",
     "columbus_enforcement": "2000 rows fetched",
-    "cleveland_permits": "874 rows fetched"
+    "cleveland_permits": "918 rows fetched"
   }
 }
