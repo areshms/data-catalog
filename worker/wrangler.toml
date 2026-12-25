@@ -1,0 +1,15 @@
+name = "hms-data-catalog"
+main = "src/index.js"
+compatibility_date = "2024-09-23"
+usage_model = "standard"
+
+[[kv_namespaces]]
+binding = "X402_DATA"
+id = "7fea9aedc5e94a78b77f37258ddf66e2"
+
+[[kv_namespaces]]
+binding = "X402_TELEMETRY"
+id = "6aca62d79006447386fa3a6d3d8e158f"
+
+# Secrets CDP_API_KEY_ID / CDP_API_KEY_SECRET / MERCHANT_ADDRESS are
+# managed out-of-band (`wrangler secret put`) and intentionally absent here.
