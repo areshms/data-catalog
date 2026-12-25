@@ -139,8 +139,8 @@ const BAZAAR_EXTS = {
     { queryParams: { source: 'drug' } }
   ),
   unclaimed: bazaarExtension(
-    { queryParams: QS({ name: PSTR('Name/jurisdiction text filter'), state: PSTR('State filter (CA/TX/RI/MN/NS-CA)'), category: PSTR('check|property|estate'), limit: PNUM('Max rows (max 1000)') }) },
-    { source: 'County/city Socrata open-data unclaimed-funds portals', extracted_at: '2026-12-25T00:00:00Z', record_count: 20184, rows: [{ name: 'MICROSOFT CORPORATION', amount: 353477.67, state: 'CA', city: 'Sonoma County', date: '2025-03-12', category: 'check' }, { name: 'Getley George Alexander', amount: 580000.00, state: 'NS-CA', city: 'Nova Scotia', date: '1998-10-01', category: 'estate' }], data_caveat: 'example rows only \u2014 live payload carries all 20184 records' },
+    { queryParams: QS({ name: PSTR('Name/jurisdiction text filter'), state: PSTR('State filter (CA/TX/RI/MN/NS-CA)'), category: PSTR('check|property|estate'), tier: PSTR('standard|high|premium amount tier'), min_score: PNUM('Minimum lead_score 0-100'), business: PSTR('1 = business-entity names only'), min_amount: PNUM('Minimum USD amount'), limit: PNUM('Max rows (max 1000)') }) },
+    { source: 'County/city Socrata open-data unclaimed-funds portals', extracted_at: '2026-12-25T00:00:00Z', record_count: 20184, rows: [{ name: 'MICROSOFT CORPORATION', amount: 353477.67, state: 'CA', city: 'Sonoma County', date: '2025-03-12', category: 'check', amount_tier: 'premium', is_business: true, lead_score: 92 }, { name: 'Getley George Alexander', amount: 580000.00, state: 'NS-CA', city: 'Nova Scotia', date: '1998-10-01', category: 'estate', amount_tier: 'premium', is_business: false, lead_score: 100 }], data_caveat: 'example rows only \u2014 live payload carries all 20184 records' },
     {}
   ),
   unclaimed_bulk: bazaarExtension(
@@ -660,7 +660,7 @@ function filterUsaspendingByNaics(rows, fields, naicsPrefix) {
 
 // --- Unclaimed funds (KV-backed; bundle too large for in-bundle data) ---
 const UNCLAIMED_CACHE = { ts: 0, rows: null };
-const UNCLAIMED_FIELDS = ['name', 'amount', 'state', 'city', 'date', 'category', 'source', 'holder', 'address'];
+const UNCLAIMED_FIELDS = ['name', 'amount', 'state', 'city', 'date', 'category', 'source', 'holder', 'address', 'amount_tier', 'year', 'is_business', 'lead_score', 'age_days'];
 
 async function loadUnclaimed(env) {
   const now = Date.now();
@@ -678,7 +678,7 @@ async function loadUnclaimed(env) {
   }
 }
 
-function filterUnclaimed(rows, name, state, category, minAmount, limit, cap) {
+function filterUnclaimed(rows, name, state, category, minAmount, limit, cap, tier, minScore, business) {
   let out = rows;
   if (name) {
     const q = name.toLowerCase();
@@ -694,6 +694,16 @@ function filterUnclaimed(rows, name, state, category, minAmount, limit, cap) {
   }
   if (minAmount && !isNaN(minAmount)) {
     out = out.filter(r => Number(r[1]) >= Number(minAmount));
+  }
+  if (tier) {
+    const t = tier.trim().toLowerCase();
+    out = out.filter(r => String(r[9] || 'standard').toLowerCase() === t);
+  }
+  if (minScore && !isNaN(minScore)) {
+    out = out.filter(r => Number(r[12] || 0) >= Number(minScore));
+  }
+  if (business === '1' || business === 'true') {
+    out = out.filter(r => r[11] === 1 || r[11] === true);
   }
   return out.slice(0, limit || Math.min(out.length, cap || 1000));
 }
@@ -827,17 +837,20 @@ export default {
       const uState = (url.searchParams.get('state') || '').trim();
       const uCat = (url.searchParams.get('category') || '').trim();
       const uMin = url.searchParams.get('min_amount');
+      const uTier = (url.searchParams.get('tier') || '').trim();
+      const uMinScore = url.searchParams.get('min_score');
+      const uBiz = (url.searchParams.get('business') || '').trim();
       const limitRawU = url.searchParams.get('limit');
       const limitU = limitRawU ? parseInt(limitRawU, 10) : 0;
       dataPromise = loadUnclaimed(env).then((all) => {
-        const filtered = filterUnclaimed(all, uName, uState, uCat, uMin, limitU);
+        const filtered = filterUnclaimed(all, uName, uState, uCat, uMin, limitU, undefined, uTier, uMinScore, uBiz);
         return {
           source: 'County/city Socrata open-data unclaimed-funds portals', extracted_at: '2026-12-25T00:00:00Z',
           record_count: filtered.length, total_records: all.length, fields: UNCLAIMED_FIELDS,
           rows: filtered.map(function (r) {
-            return { name: r[0], amount: r[1], state: r[2], city: r[3], date: r[4], category: r[5], source: r[6], holder: r[7], address: r[8] || null };
+            return { name: r[0], amount: r[1], state: r[2], city: r[3], date: r[4], category: r[5], source: r[6], holder: r[7], address: r[8] || null, amount_tier: r[9] || 'standard', year: r[10] == null ? null : Number(r[10]), is_business: r[11] === 1 || r[11] === true, lead_score: r[12] == null ? null : Number(r[12]), age_days: r[13] == null ? null : Number(r[13]) };
           }),
-          filters: { name: uName || null, state: uState || null, category: uCat || null, min_amount: uMin || null, limit: limitU || null },
+          filters: { name: uName || null, state: uState || null, category: uCat || null, min_amount: uMin || null, tier: uTier || null, min_score: uMinScore || null, business: uBiz || null, limit: limitU || null },
           data_caveat: 'Manual refresh cadence. Public-record claim leads; recovery is subject to each jurisdiction\'s claim process and finder-fee law.',
         };
       });
@@ -854,7 +867,7 @@ export default {
             record_count: filtered.length, total_records: all.length, fields: UNCLAIMED_FIELDS,
             state: bState,
             rows: filtered.map(function (r) {
-              return { name: r[0], amount: r[1], state: r[2], city: r[3], date: r[4], category: r[5], source: r[6], holder: r[7], address: r[8] || null };
+              return { name: r[0], amount: r[1], state: r[2], city: r[3], date: r[4], category: r[5], source: r[6], holder: r[7], address: r[8] || null, amount_tier: r[9] || 'standard', year: r[10] == null ? null : Number(r[10]), is_business: r[11] === 1 || r[11] === true, lead_score: r[12] == null ? null : Number(r[12]), age_days: r[13] == null ? null : Number(r[13]) };
             }),
             data_caveat: 'Public-record claim leads; recovery is subject to each jurisdiction\'s claim process and finder-fee law.',
           };
